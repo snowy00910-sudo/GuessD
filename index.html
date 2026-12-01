@@ -271,7 +271,7 @@ input[type=number]{font:16px Inter,sans-serif;color:var(--ink);background:#0f0c2
 .jact button{min-height:54px;font-size:17px;padding:0 18px;display:flex;flex-direction:column;justify-content:center;line-height:1.15}
 .jact button small{font-size:12px;font-weight:600;opacity:.8}
 .jact .gold{background:#8a6400;color:#fff3cf}.jact .no{background:#a3263f}.jact .steal{background:#3a2a7a}
-.jact .jbuzz{width:100%;min-height:78px;font:400 30px "Archivo Black",sans-serif;border-radius:18px}
+.jact .jbuzz{width:100%;min-height:78px;font:400 30px "Archivo Black",sans-serif;border-radius:18px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 10px}.jact .jbuzz .ic{margin:0}.jact .jbuzz small{flex-basis:100%;text-align:center;font:600 13px Inter,sans-serif}
 .jmsg{width:100%;text-align:center;margin:0;color:var(--mut);font-size:16px}.jmsg.hot{color:#ffd166;font-weight:700}
 #jgrid.mine .tile:not(.gone){cursor:pointer;animation:tilepulse 1.4s ease-in-out infinite}#jgrid.mine .tile:not(.gone):active{filter:brightness(1.3)}
 @keyframes tilepulse{50%{filter:brightness(1.18)}}
@@ -2145,7 +2145,7 @@ function netUI() {
   const on = NET.mode === 'online';
   $('pnetL').setAttribute('aria-pressed', !on); $('pnetO').setAttribute('aria-pressed', on);
   document.querySelector('#psetup .box').classList.toggle('online', on); $('proom').hidden = !on;
-  if (on) { NET.started = false; netOpenRoom(); netLobby(); }
+  if (on) { NET.started = false; $('pscore').value = 'turns'; $('pscore').dispatchEvent(new Event('change')); netOpenRoom(); netLobby(); } // online rooms start in Take turns, like the original game
   else { $('pstart').disabled = false; }
 }
 $('pnetL').onclick = () => { NET.mode = 'local'; netCloseRoom(); netUI(); };
