@@ -2145,7 +2145,9 @@ function installMockPeer() {
 }
 const send = (conn, obj) => { try { if (conn && conn.open) conn.send(JSON.stringify(obj)); } catch (e) {} };
 const newCode = () => [...Array(5)].map(() => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 31)]).join('');
-const joinLink = () => location.href.split('#')[0] + '#join=' + NET.code;
+// friends can't open a file on your computer, so a page opened from a file invites them to the public site instead
+const PUBLIC_SITE = 'https://snowy00910-sudo.github.io/GuessD/';
+const joinLink = () => (location.protocol === 'file:' ? PUBLIC_SITE : location.href.split('#')[0]) + '#join=' + NET.code;
 
 // --- answer checking: ignores case, spaces and punctuation, forgives a small typo; "A / B" accepts either ---
 const normAns = s => String(s || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
