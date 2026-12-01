@@ -248,7 +248,7 @@ input[type=number]{font:16px Inter,sans-serif;color:var(--ink);background:#0f0c2
 .fg{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 10px 0 4px;border-radius:10px;font-size:14px;animation:pop .25s}.fg .k{width:28px;height:28px;border-radius:7px;display:grid;place-items:center}
 .fg.ok{background:#1d3328;box-shadow:inset 0 0 0 1.5px #9be7a4}.fg.ok .ic{color:#9be7a4}.fg.no{background:#2a1726}.fg.no .ic{color:#ff8a9a}.fg.no:hover{background:#3a1d33}
 /* online room: player screen */
-.jv{position:fixed;inset:0;z-index:12;background:radial-gradient(ellipse at 50% 0%,#1d1840,#05040d 70%);overflow:auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 12px 24px}
+.jv{position:fixed;inset:0;z-index:12;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 0%,#1d1840,#05040d 70%);overflow:auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 12px 24px}
 .jtop{width:min(100%,1100px);display:flex;align-items:center;justify-content:space-between;gap:12px}
 .jtop .brand .pre{font:600 15px Inter,sans-serif;color:var(--mut);margin:0}.word.mini{margin:0;gap:3px}.word.mini span{width:24px;font-size:13px;border-radius:6px;box-shadow:none;animation:none}
 .jstat{color:var(--mut);font-size:13px;margin-left:auto;white-space:nowrap}.jtop .brand .pre{white-space:nowrap}
@@ -257,28 +257,37 @@ input[type=number]{font:16px Inter,sans-serif;color:var(--ink);background:#0f0c2
 .jl{display:grid;gap:6px;color:var(--mut);font-size:14px;margin:0}
 #jcode{font:400 28px "Archivo Black",sans-serif;letter-spacing:.2em;text-transform:uppercase}
 .javs{grid-column:auto}.jerr{min-height:20px;margin:0;color:#ffb38a;font-size:14px}
-#jgame{width:min(100%,calc((100vh - 230px)*16/9));display:flex;flex-direction:column;gap:10px;align-items:center}
+#jgame{width:min(100%,1100px);display:flex;flex-direction:column;gap:8px;align-items:center}
 #jgame[hidden]{display:none!important}
 .jinfo{color:var(--mut);font-size:15px;align-self:flex-start}.jinfo .ic{color:#ffd166}
-.jstage{position:relative;width:100%;aspect-ratio:16/9;container-type:size;overflow:hidden;border-radius:10px;background:#000}
+.jstage{position:relative;width:100%;aspect-ratio:auto;flex:none;container-type:size;overflow:hidden;border-radius:10px;background:#000}
 .jstage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:filter .7s ease,transform .7s ease}
 #jgrid .tile{display:grid;place-items:center;cursor:default;font-size:min(calc(100cqh / var(--rows,5) * .5),calc(100cqw / var(--cols,5) * .3))}
 #jspot{position:absolute;inset:0;background:#05040d;z-index:1;pointer-events:none;--x:50%;--y:50%;--r:80px;-webkit-mask:radial-gradient(circle at var(--x) var(--y),transparent var(--r),#000 calc(var(--r) + 14px));mask:radial-gradient(circle at var(--x) var(--y),transparent var(--r),#000 calc(var(--r) + 14px))}
 #jwait{background:rgba(13,11,30,.96)}
 .jform{display:flex;gap:8px;width:100%}.jform input{flex:1;font-size:20px;min-height:52px;border-radius:12px}.jform button{min-height:52px;padding:0 26px}
 #jguess.shake{animation:shake .35s}
-.jact{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;width:100%;min-height:58px}
-.jact button{min-height:54px;font-size:17px;padding:0 18px;display:flex;flex-direction:column;justify-content:center;line-height:1.15}
-.jact button small{font-size:12px;font-weight:600;opacity:.8}
+.jact{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;width:100%;min-height:50px}
+.jfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.jtop #jmute{width:40px;min-height:40px}
+#jscores{gap:6px}#jscores .chip{min-height:38px}
+#jv.stakes .jstage{box-shadow:0 0 0 4px #ffd166,0 0 50px 8px rgba(255,190,40,.55);animation:stakes .85s ease-in-out infinite}
+#jv.stakes.rolling .jstage{animation:stakes .25s ease-in-out infinite}
+#jv.stakes::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,transparent 45%,rgba(60,30,0,.55));animation:pop .4s}
+#jv.shake{animation:bigshake .5s}
+#jv.redflash::after{content:"";position:fixed;inset:0;background:rgba(255,0,0,.35);pointer-events:none;z-index:29;animation:fadeout .7s forwards}
+#jv.goldflash::after{content:"";position:fixed;inset:0;background:rgba(255,215,80,.35);pointer-events:none;z-index:29;animation:fadeout .8s forwards}
+.jact button{min-height:44px;font-size:15px;padding:5px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 6px;line-height:1.15}.jact button .ic{margin:0}
+.jact button small{flex-basis:100%;text-align:center;font-size:11px;font-weight:600;opacity:.8}
 .jact .gold{background:#8a6400;color:#fff3cf}.jact .no{background:#a3263f}.jact .steal{background:#3a2a7a}
-.jact .jbuzz{width:100%;min-height:78px;font:400 30px "Archivo Black",sans-serif;border-radius:18px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 10px}.jact .jbuzz .ic{margin:0}.jact .jbuzz small{flex-basis:100%;text-align:center;font:600 13px Inter,sans-serif}
-.jmsg{width:100%;text-align:center;margin:0;color:var(--mut);font-size:16px}.jmsg.hot{color:#ffd166;font-weight:700}
+.jact .jbuzz{width:100%;min-height:58px;font:400 24px "Archivo Black",sans-serif;border-radius:18px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 10px}.jact .jbuzz .ic{margin:0}.jact .jbuzz small{flex-basis:100%;text-align:center;font:600 13px Inter,sans-serif}
+.jmsg{width:100%;text-align:center;margin:0;color:var(--mut);font-size:15px}.jmsg.hot{color:#ffd166;font-weight:700}
 #jgrid.mine .tile:not(.gone){cursor:pointer;animation:tilepulse 1.4s ease-in-out infinite}#jgrid.mine .tile:not(.gone):active{filter:brightness(1.3)}
 @keyframes tilepulse{50%{filter:brightness(1.18)}}
 .fg.bz{background:#3a2c0a;box-shadow:inset 0 0 0 1.5px #ffd166}.fg.bz .ic{color:#ffd166}.fg.bz:hover{background:#4a3a10}
 .jfb{min-height:24px;margin:0;font-weight:700;font-size:16px}.jfb.ok{color:#9be7a4}.jfb.no{color:#ff8a9a}
 .jchip{cursor:default}.jchip.me{border-color:#ffd166}.jchip.off{opacity:.5}
-@media(max-width:600px){#jgame{width:100%}.jform input{font-size:17px}}
+@media(max-width:600px){#jgame{width:100%}.jform input{font-size:17px}.jv{padding:8px 8px 16px;gap:6px}.jtop .brand .pre{display:none}.jinfo{font-size:13px}}
 /* round log */
 .htally{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
 .ht{display:flex;align-items:center;gap:8px;background:#141130;border-radius:10px;padding:5px 12px 5px 5px;font-size:14px}.ht b{font:400 16px "Archivo Black",sans-serif}
@@ -648,7 +657,7 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
   </div>
 </div>
 <div id="jv" class="jv" hidden>
-  <div class="jtop"><div class="brand"><p class="pre">Guess the</p><div class="word mini"><span>A</span><span>N</span><span>I</span><span>M</span><span>E</span></div></div><span id="jstat" class="jstat"></span><button id="jexit">Leave</button></div>
+  <div class="jtop"><div class="brand"><p class="pre">Guess the</p><div class="word mini"><span>A</span><span>N</span><span>I</span><span>M</span><span>E</span></div></div><span id="jstat" class="jstat"></span><button id="jmute" class="icon" aria-label="Sound on" title="Sound"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg></button><button id="jexit">Leave</button></div>
   <form id="jlogin" class="jcard" autocomplete="off">
     <h2>Join a game</h2>
     <label class="jl">Room code<input type="text" id="jcode" maxlength="5" placeholder="ABCDE" inputmode="latin" autocapitalize="characters"></label>
@@ -660,6 +669,7 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
   <div id="jgame" hidden>
     <div class="jinfo" id="jinfo"></div>
     <div class="stage jstage" id="jstage">
+      <canvas id="jfx" class="jfx" aria-hidden="true"></canvas>
       <img id="jimg" alt="">
       <div class="grid" id="jgrid"></div>
       <div id="jspot" hidden></div>
@@ -1367,7 +1377,8 @@ const Big = (() => {
     clear() { P_ = []; E_ = []; }
   };
 })();
-function screenFx(cls, ms = 600) { const p = $('play'); p.classList.remove(cls); void p.offsetWidth; p.classList.add(cls); setTimeout(() => p.classList.remove(cls), ms); }
+const fxRoot = () => ($('jv') && !$('jv').hidden ? $('jv') : $('play'));
+function screenFx(cls, ms = 600) { const p = fxRoot(); p.classList.remove(cls); void p.offsetWidth; p.classList.add(cls); setTimeout(() => p.classList.remove(cls), ms); }
 function rollChip(i, from, to, ms = 1200) {
   const el = $('pscores').children[i] && $('pscores').children[i].querySelector('.s'); if (!el) return;
   const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
@@ -1376,14 +1387,14 @@ function rollChip(i, from, to, ms = 1200) {
 const Stakes = (() => {
   let hb = 0, dr = 0;
   return {
-    on() { $('play').classList.add('stakes'); clearInterval(hb); SFX.heartbeat(); hb = setInterval(() => SFX.heartbeat(), 850); },
-    roll() { clearInterval(hb); clearInterval(dr); SFX.drum(); dr = setInterval(() => SFX.drum(), 1000); $('play').classList.add('stakes', 'rolling'); },
-    off() { clearInterval(hb); clearInterval(dr); hb = dr = 0; $('play').classList.remove('stakes', 'rolling'); }
+    on() { fxRoot().classList.add('stakes'); clearInterval(hb); SFX.heartbeat(); hb = setInterval(() => SFX.heartbeat(), 850); },
+    roll() { clearInterval(hb); clearInterval(dr); SFX.drum(); dr = setInterval(() => SFX.drum(), 1000); fxRoot().classList.add('stakes', 'rolling'); },
+    off() { clearInterval(hb); clearInterval(dr); hb = dr = 0; ['play', 'jv'].forEach(id => $(id) && $(id).classList.remove('stakes', 'rolling')); }
   };
 })();
 
-const Confetti = (() => {
-  const cv = $('fx'), g = cv.getContext('2d'); let parts = [], raf = 0;
+const mkConfetti = cv => {
+  const g = cv.getContext('2d'); let parts = [], raf = 0;
   function burst(n, colors, x = .5, y = .45, spread = 1) {
     if (reduced) return;
     const r = cv.getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio;
@@ -1399,9 +1410,10 @@ const Confetti = (() => {
     raf = parts.length ? requestAnimationFrame(step) : 0;
   }
   return { burst };
-})();
+};
+const Confetti = mkConfetti($('fx')), JConfetti = mkConfetti($('jfx'));
 function floatText(el, text, cls) { if (reduced || !el) return; const r = el.getBoundingClientRect(), f = document.createElement('div'); f.className = 'float' + (cls ? ' ' + cls : ''); setIc(f, text); f.style.left = r.left + r.width / 2 - 20 + 'px'; f.style.top = r.top - 10 + 'px'; document.body.append(f); setTimeout(() => f.remove(), 1200); }
-function flash() { if (reduced) return; const st = document.querySelector('#play .stage'); st.classList.remove('flash'); void st.offsetWidth; st.classList.add('flash'); }
+function flash() { if (reduced) return; const st = fxRoot() === $('jv') ? $('jstage') : document.querySelector('#play .stage'); st.classList.remove('flash'); void st.offsetWidth; st.classList.add('flash'); }
 const syncMute = () => { setIc($('pmute'), SFX.muted ? '{mute}' : '{sound}'); $('pmute').setAttribute('aria-label', SFX.muted ? 'Sound off' : 'Sound on'); };
 $('pmute').onclick = () => { SFX.toggle(); syncMute(); }; syncMute();
 
@@ -2152,6 +2164,22 @@ $('pnetL').onclick = () => { NET.mode = 'local'; netCloseRoom(); netUI(); };
 $('pnetO').onclick = () => { NET.mode = 'online'; netUI(); };
 $('rcopy').onclick = async () => { try { await navigator.clipboard.writeText(joinLink()); $('rstat').textContent = 'Link copied. Send it to your friends.'; } catch (e) { $('rstat').textContent = 'Copy is blocked here. The code is ' + NET.code + '.'; } };
 
+// mirror the host's effects (banners, fire, coins, fireworks, shakes, sounds, confetti) on every player's screen
+const FX_OK = { big: ['banner', 'fire', 'fireworks', 'coins', 'crack'], sfx: ['correct', 'buzz', 'bonus', 'jackpot', 'sad', 'allin', 'fanfare', 'highscore', 'whoosh', 'start', 'undo', 'reveal'],
+  stakes: ['on', 'roll', 'off'], scr: ['fx', 'flash'], conf: ['burst'] };
+function fxOut(kind, args) { if (NET.mode !== 'online' || !NET.started) return; NET.list.forEach(p => { if (p.online && p.conn) send(p.conn, { t: 'fx', kind, args }); }); }
+(() => {
+  const wrap = (obj, name, key) => { const f = obj[name]; obj[name] = (...a) => { fxOut(key + '.' + name, a); return f.apply(obj, a); }; };
+  FX_OK.big.forEach(n => wrap(Big, n, 'big')); FX_OK.sfx.forEach(n => wrap(SFX, n, 'sfx')); FX_OK.stakes.forEach(n => wrap(Stakes, n, 'stakes')); wrap(Confetti, 'burst', 'conf');
+  const sf = screenFx, fl = flash; screenFx = (c, ms) => { fxOut('scr.fx', [c, ms]); sf(c, ms); }; flash = () => { fxOut('scr.flash', []); fl(); };
+})();
+function fxIn(kind, args) {
+  const [o, n] = String(kind).split('.'); if (!FX_OK[o] || !FX_OK[o].includes(n)) return; args = Array.isArray(args) ? args.slice(0, 6) : [];
+  if (o === 'big') Big[n](...args); else if (o === 'sfx') SFX[n](); else if (o === 'stakes') Stakes[n]();
+  else if (o === 'scr') (n === 'fx' ? screenFx(String(args[0]).replace(/[^a-z]/g, ''), +args[1] || 600) : flash());
+  else if (o === 'conf') JConfetti.burst(Math.min(+args[0] || 60, 240), Array.isArray(args[1]) ? args[1].slice(0, 8).map(String) : ['#FFD166'], +args[2] || .5, +args[3] || .4, +args[4] || 1);
+}
+
 // ==================== PLAYER SCREEN (friends who join) ====================
 const J = { peer: null, conn: null, name: '', av: '', imgs: {}, st: null, round: -1, raf: 0, code: '' };
 function openJoin(code) {
@@ -2172,6 +2200,7 @@ async function doJoin(e) {
   if (code.length < 5) { $('jerr').textContent = 'Type the 5-letter room code from the host.'; return; }
   if (!name) { $('jerr').textContent = 'Type your name.'; $('jname').focus(); return; }
   try { localStorage.setItem('ga-join', JSON.stringify({ name, av: J.av })); } catch (e2) {}
+  SFX.tick(); // iPhone only plays sound after a tap: this tap unlocks it
   J.name = name; J.code = code; $('jerr').textContent = 'Connecting…'; $('jgo').disabled = true;
   let Peer; try { Peer = await loadPeer(); } catch (e2) { $('jerr').textContent = 'Could not load the online part. Check your internet connection.'; $('jgo').disabled = false; return; }
   try { J.peer && J.peer.destroy(); } catch (e2) {}
@@ -2186,9 +2215,10 @@ async function doJoin(e) {
 }
 function joinRecv(d) {
   if (d.t === 'deny') { $('jerr').textContent = d.why; $('jgo').disabled = false; return; }
-  if (d.t === 'welcome') { J.name = d.name; $('jlogin').hidden = true; $('jgame').hidden = false; $('jgo').disabled = false; $('jretry').hidden = true; $('jstat').textContent = 'Room ' + d.code; return; }
+  if (d.t === 'welcome') { J.name = d.name; $('jlogin').hidden = true; $('jgame').hidden = false; setTimeout(jFit, 0); $('jgo').disabled = false; $('jretry').hidden = true; $('jstat').textContent = 'Room ' + d.code; return; }
   if (d.t === 'img') { J.imgs[d.round] = d.data; if (J.st && J.st.round === d.round) jRender(); return; }
   if (d.t === 'state') { J.st = d; jRender(); return; }
+  if (d.t === 'fx') { fxIn(d.kind, d.args); return; }
   if (d.t === 'fb') {
     const F = $('jfb'); F.className = 'jfb ' + (d.ok ? 'ok' : 'no'); setIc(F, d.ok ? `{check} Correct! +${d.pts}` : '{close} Not quite. Try again.');
     if (d.ok) { SFX.correct(); Confetti2(); } else { SFX.buzz(); const i = $('jguess'); i.classList.remove('shake'); void i.offsetWidth; i.classList.add('shake'); i.select(); }
@@ -2217,7 +2247,7 @@ function jRender() {
   W.classList.remove('on'); $('jform').hidden = true; $('jrank').innerHTML = ''; jActions(st);
   setIc($('jinfo'), `Round ${st.round + 1} of ${st.total} · worth ${st.worth}` + (st.bonus ? '   {star} Bonus ×2' : ''));
   const im = $('jimg');
-  if (J.round !== st.round) { J.round = st.round; $('jfb').textContent = ''; $('jfb').className = 'jfb'; $('jguess').value = ''; im.removeAttribute('src'); $('jgrid').innerHTML = ''; }
+  if (J.round !== st.round) { if (st.bonus && J.round !== -1) Big.banner('{star} BONUS ROUND {star}', 'Double points!', 'gold', 1600); J.round = st.round; $('jfb').textContent = ''; $('jfb').className = 'jfb'; $('jguess').value = ''; im.removeAttribute('src'); $('jgrid').innerHTML = ''; }
   if (J.imgs[st.round] && im.getAttribute('src') !== J.imgs[st.round]) { im.onload = jFit; im.src = J.imgs[st.round]; }
   const G = $('jgrid');
   if (st.style === 'tiles') {
@@ -2277,13 +2307,18 @@ function jActions(st) {
   } else if (ph === 'judge') msg(st.stealing ? '{mask} Say your steal answer out loud!' : st.wager ? `{dice} Bet ${st.wager.amt}! Say your answer out loud.` : 'Say your answer out loud! The host will judge it.', 'hot');
   else if (ph === 'steal') { msg('{mask} Steal chance! One guess, no tile.', 'hot'); btn('{mask}Steal!', 'steal', 'steal'); btn('Pass', '', 'pass'); }
 }
-function jFit() { const im = $('jimg'), a = im.naturalWidth / im.naturalHeight, s = 16 / 9; let w = 100, h = 100; if (a && isFinite(a)) { if (a > s) h = s / a * 100; else w = a / s * 100; }
-  [im, $('jgrid')].forEach(el => { el.style.inset = 'auto'; el.style.left = (100 - w) / 2 + '%'; el.style.top = (100 - h) / 2 + '%'; el.style.width = w + '%'; el.style.height = h + '%'; }); }
+function jFit() { // size the picture to its own shape and as big as the screen allows, leaving room for buttons and scores
+  const im = $('jimg'), st = $('jstage'), ar = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 16 / 9;
+  const aw = $('jgame').clientWidth || innerWidth - 24, ah = Math.max(220, innerHeight - (innerWidth < 700 ? 250 : 270));
+  const w = Math.min(aw, ah * ar); st.style.width = Math.round(w) + 'px'; st.style.height = Math.round(w / ar) + 'px';
+  [im, $('jgrid')].forEach(el => { el.style.inset = '0'; el.style.left = el.style.top = '0'; el.style.width = el.style.height = '100%'; }); }
 $('jform').onsubmit = e => { e.preventDefault(); const v = $('jguess').value.trim(); if (!v || !J.conn) return; send(J.conn, { t: 'guess', text: v });
   $('jsend').disabled = true; setTimeout(() => { if (J.st && !J.st.revealed && !J.st.who) $('jsend').disabled = false; }, 1200); };
 $('jlogin').onsubmit = doJoin; $('jexit').onclick = leaveJoin; $('jretry').onclick = () => { $('jretry').hidden = true; doJoin(); };
 $('jcode').oninput = () => { $('jcode').value = $('jcode').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5); };
 $('tabJoin').onclick = () => openJoin('');
+$('jmute').onclick = () => { SFX.toggle(); setIc($('jmute'), SFX.muted ? '{mute}' : '{sound}'); };
+addEventListener('resize', () => { if (!$('jv').hidden) jFit(); });
 if (/^#join=/.test(location.hash)) setTimeout(() => openJoin(location.hash.slice(6)), 0);
 
 game = newGame();
