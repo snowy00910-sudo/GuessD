@@ -561,6 +561,7 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
 
 #editor.gsmode .tileonly,#editor.gsmode #dlBtn{display:none}
 .gscover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}.gscover .gsq,.gscover .gstag{position:relative;z-index:1}.gscover .gstag{position:absolute}
+.jstage.veil>img{visibility:hidden}.jstage.veil::before{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(60px,18cqh,160px)/1 "Archivo Black",sans-serif;color:rgba(255,255,255,.18);background:radial-gradient(circle,#221d48,#0d0b1e 75%);z-index:1}
 </style>
 </head>
 <body>
@@ -2443,7 +2444,7 @@ if (/^#join=/.test(location.hash)) setTimeout(() => openJoin(location.hash.slice
 // The full picture shows. Everyone races to buzz; the fastest types an answer and the host judges it.
 // A wrong answer locks that player out, a 3-second countdown runs, then the others can buzz again.
 // When everyone still in the game has answered wrong, all buzzers unlock together.
-const GS = { gid: '', name: '', list: [], cur: 0, players: [], phase: 'lobby', answerer: -1, text: '', locked: new Set(), award: [], pts: 10, cd: 0 };
+const GS = { hide: false, gid: '', name: '', list: [], cur: 0, players: [], phase: 'lobby', answerer: -1, text: '', locked: new Set(), award: [], pts: 10, cd: 0 };
 const GSConfetti = mkConfetti($('gsfx'));
 const gsOnline = () => GS.players.map((p, i) => i).filter(i => (NET.list.find(x => x.name === GS.players[i].name) || {}).online);
 const gsWorth = () => GS.pts * (GS.list[GS.cur] && GS.list[GS.cur].bonus ? 2 : 1);
@@ -2478,11 +2479,20 @@ function gsStart() {
   GS.pts = +$('gsPts').value || 10; GS.cur = 0; GS.award = []; NET.started = true; NET.imgs = {};
   $('gsLobby').hidden = true; $('gsPlay').hidden = false; $('gsRoom').textContent = 'Room ' + NET.code; SFX.start(); gsRound();
 }
+function gsCountdown(sub, after) { // 3 · 2 · 1 · GO! on every screen, then buzzers open
+  let n = 3; GS.phase = 'count'; gsRender(); netSync(true);
+  const tick = () => {
+    if (GS.phase !== 'count') return;
+    if (n > 0) { Big.banner(String(n), sub, 'stake', 850); SFX.tick(); n--; GS.cd = setTimeout(tick, 1000); }
+    else { GS.hide = false; GS.phase = 'buzz'; Big.banner('GO!', '', 'fire', 700); SFX.start(); gsRender(); netSync(true); }
+  };
+  GS.cd = setTimeout(tick, after || 0);
+}
 function gsRound() {
-  clearTimeout(GS.cd); GS.phase = 'buzz'; GS.answerer = -1; GS.text = ''; GS.locked = new Set();
+  clearTimeout(GS.cd); GS.answerer = -1; GS.text = ''; GS.locked = new Set(); GS.hide = true; // picture loads now but shows only at GO
   const R = GS.list[GS.cur]; $('gsAns').classList.remove('on'); const im = $('gsImg'); im.onload = gsFit; setImg(im, R.url, R.blob);
   if (R.bonus) { Big.banner('{star} BONUS ROUND {star}', 'Double points!', 'gold', 1400); SFX.bonus(); }
-  gsRender(); netSync(true);
+  gsCountdown(`Picture ${GS.cur + 1} of ${GS.list.length}: get ready to buzz!`, R.bonus ? 1600 : 300);
 }
 function gsFit() { const im = $('gsImg'), st = $('gsStage'), ar = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 16 / 9;
   const aw = Math.min(innerWidth - 32, 1200), ah = Math.max(220, innerHeight - 330), w = Math.min(aw, ah * ar);
@@ -2514,13 +2524,8 @@ function gsJudge(ok) {
   GS.locked.add(i); SFX.buzz(); screenFx('shake', 400); Big.banner('{close} WRONG', `${p.name} is out this round`, 'red', 1100);
   const left = gsOnline().filter(k => !GS.locked.has(k));
   if (!left.length) GS.locked = new Set();
-  GS.answerer = -1; GS.text = ''; GS.phase = 'count'; gsRender(); netSync(true);
-  let n = 3; const tick = () => {
-    if (GS.phase !== 'count') return;
-    if (n > 0) { Big.banner(String(n), left.length ? 'Get ready to buzz!' : 'Everyone missed: all buzzers are back!', 'stake', 850); SFX.tick(); n--; GS.cd = setTimeout(tick, 1000); }
-    else { GS.phase = 'buzz'; Big.banner('GO!', '', 'fire', 700); SFX.start(); gsRender(); netSync(true); }
-  };
-  GS.cd = setTimeout(tick, 1200);
+  GS.answerer = -1; GS.text = '';
+  gsCountdown(left.length ? 'Get ready to buzz!' : 'Everyone missed: all buzzers are back!', 1200);
 }
 function gsReveal() {
   clearTimeout(GS.cd); if (GS.phase !== 'revealed') { GS.phase = 'revealed'; SFX.reveal(); }
@@ -2539,6 +2544,7 @@ async function gsNext() {
 }
 function gsRender() {
   const R = GS.list[GS.cur]; if (!R) return;
+  $('gsStage').classList.toggle('veil', !!GS.hide && GS.phase === 'count');
   setIc($('gsInfo'), GS.phase === 'end' ? 'Final scores' : `Picture ${GS.cur + 1} of ${GS.list.length} · worth ${gsWorth()}` + (R.bonus ? '  {star} Bonus' : ''));
   const S = $('gsScores'); S.innerHTML = '';
   GS.players.forEach((p, i) => { const c = document.createElement('button'); c.className = 'chip' + (GS.answerer === i ? ' turn' : '') + (GS.locked.has(i) ? ' out' : '') + (GS.award[GS.cur] && GS.award[GS.cur].player === i ? ' won' : '');
@@ -2552,7 +2558,7 @@ function gsRender() {
   const btn = (t, cls, fn, sub) => { const b = document.createElement('button'); b.className = cls || ''; setIc(b, t); if (sub) { const s2 = document.createElement('small'); s2.textContent = sub; b.append(s2); } b.onclick = fn; P2.append(b); return b; };
   const ans = GS.answerer >= 0 ? GS.players[GS.answerer] : null;
   if (GS.phase === 'buzz') { msg(GS.locked.size ? `{bolt} Buzzers open · ${GS.locked.size} out this round` : '{bolt} Buzzers are open. Waiting for someone to buzz…'); btn('Reveal answer', '', gsReveal); }
-  else if (GS.phase === 'count') msg('Get ready… buzzers open in a moment');
+  else if (GS.phase === 'count') msg(GS.hide ? 'Get ready… the picture shows at GO!' : 'Get ready… buzzers open in a moment');
   else if (GS.phase === 'answering') { msg(`{bolt} ${ans.name} buzzed! Waiting for their answer…`); btn('{close}Wrong / too slow', 'no', () => gsJudge(false), '(X)'); }
   else if (GS.phase === 'judging') {
     const m = msg(`${ans.name} answered:`); m.classList.add('who');
@@ -2576,14 +2582,14 @@ async function gsSync() {
   const R = GS.list[GS.cur], aw = GS.award[GS.cur];
   const st = { t: 'state', mode: 'gs', phase: GS.phase === 'end' ? 'end' : 'play', gphase: GS.phase, players, round: GS.cur, total: GS.list.length, bonus: !!(R && R.bonus), worth: gsWorth(),
     answerer: GS.answerer >= 0 ? GS.players[GS.answerer].name : null, text: GS.phase === 'judging' ? GS.text : '', locked: [...GS.locked].map(k => GS.players[k].name),
-    revealed: GS.phase === 'revealed', answer: GS.phase === 'revealed' && R ? (R.answer || '?') : null, who: aw && GS.players[aw.player] ? { name: GS.players[aw.player].name, av: GS.players[aw.player].av, pts: aw.pts } : null };
+    hide: !!GS.hide && GS.phase === 'count', revealed: GS.phase === 'revealed', answer: GS.phase === 'revealed' && R ? (R.answer || '?') : null, who: aw && GS.players[aw.player] ? { name: GS.players[aw.player].name, av: GS.players[aw.player].av, pts: aw.pts } : null };
   if (GS.phase !== 'end' && R) { const img = await roundImg(GS.cur, GS.list); conns.forEach(c => { if (c.sentImg !== 'gs' + GS.cur) { send(c, { t: 'img', round: GS.cur, data: img }); c.sentImg = 'gs' + GS.cur; } }); }
   conns.forEach(c => send(c, st));
 }
 // player screen for this mode
 function jGS(st) {
   setIc($('jinfo'), `Picture ${st.round + 1} of ${st.total} · worth ${st.worth}` + (st.bonus ? '   {star} Bonus ×2' : ''));
-  const im = $('jimg'); $('jgrid').innerHTML = ''; $('jspot').hidden = true; im.style.filter = ''; im.style.transform = '';
+  const im = $('jimg'); $('jgrid').innerHTML = ''; $('jspot').hidden = true; im.style.filter = ''; im.style.transform = ''; $('jstage').classList.toggle('veil', !!st.hide);
   if (J.round !== st.round) { J.round = st.round; im.removeAttribute('src'); $('jguess').value = ''; }
   if (J.imgs[st.round] && im.getAttribute('src') !== J.imgs[st.round]) { im.onload = jFit; im.src = J.imgs[st.round]; }
   const A = $('jans');
@@ -2596,7 +2602,7 @@ function jGS(st) {
   const msg = (t, cls) => { const p = document.createElement('p'); p.className = 'jmsg' + (cls ? ' ' + cls : ''); setIc(p, t); B.append(p); };
   const me = J.name, out = (st.locked || []).includes(me), g = st.gphase;
   if (g === 'buzz') { if (out) msg("You're out this round. Wait for the others…"); else { const b = document.createElement('button'); b.className = 'primary jbuzz'; setIc(b, '{bolt} BUZZ!'); b.onclick = () => { b.disabled = true; jAct('buzz'); }; B.append(b); } }
-  else if (g === 'count') msg(out ? "You're out this round…" : 'Get ready to buzz…', 'hot');
+  else if (g === 'count') msg(st.hide ? 'Get ready! The picture shows at GO…' : out ? "You're out this round…" : 'Get ready to buzz…', 'hot');
   else if (g === 'answering') { if (st.answerer === me) { msg('{bolt} You buzzed first! Type your answer:', 'hot'); F.hidden = false; $('jsend').disabled = false; setTimeout(() => $('jguess').focus(), 30); } else msg(`{bolt} ${st.answerer} is typing an answer…`); }
   else if (g === 'judging') msg(`${st.answerer} answered “${st.text}”. The host is checking…`, 'hot');
   else msg('Get ready for the next picture…');
