@@ -239,7 +239,7 @@ input[type=number]{font:16px Inter,sans-serif;color:var(--ink);background:#0f0c2
 #jans small#jansl,#jans .big#janst,#jans .who#jwho{animation:luxin .6s .25s cubic-bezier(.2,.8,.2,1) both}
 #jans .big#janst{font-size:clamp(24px,4.4cqw,62px);margin:clamp(4px,1cqh,10px) auto}
 /* online room: host side */
-.box.online #pmodeseg,.box.online .stepper,.box.online #pnames,.box.online label.sel:has(#pscore),.box.online .ck:has(#psur),.box.online .ck:has(#psteal){display:none}
+.box.online #pmodeseg,.box.online .stepper,.box.online #pnames{display:none}
 .proom{display:grid;gap:8px;justify-items:center;width:100%}
 .rcode{font:400 clamp(40px,7vw,64px)/1 "Archivo Black",sans-serif;letter-spacing:.14em;background:#0f0c24;border:2px dashed #4a4380;border-radius:16px;padding:12px 20px 12px 30px;user-select:all}
 .rjoined{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:44px}
@@ -267,6 +267,15 @@ input[type=number]{font:16px Inter,sans-serif;color:var(--ink);background:#0f0c2
 #jwait{background:rgba(13,11,30,.96)}
 .jform{display:flex;gap:8px;width:100%}.jform input{flex:1;font-size:20px;min-height:52px;border-radius:12px}.jform button{min-height:52px;padding:0 26px}
 #jguess.shake{animation:shake .35s}
+.jact{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;width:100%;min-height:58px}
+.jact button{min-height:54px;font-size:17px;padding:0 18px;display:flex;flex-direction:column;justify-content:center;line-height:1.15}
+.jact button small{font-size:12px;font-weight:600;opacity:.8}
+.jact .gold{background:#8a6400;color:#fff3cf}.jact .no{background:#a3263f}.jact .steal{background:#3a2a7a}
+.jact .jbuzz{width:100%;min-height:78px;font:400 30px "Archivo Black",sans-serif;border-radius:18px}
+.jmsg{width:100%;text-align:center;margin:0;color:var(--mut);font-size:16px}.jmsg.hot{color:#ffd166;font-weight:700}
+#jgrid.mine .tile:not(.gone){cursor:pointer;animation:tilepulse 1.4s ease-in-out infinite}#jgrid.mine .tile:not(.gone):active{filter:brightness(1.3)}
+@keyframes tilepulse{50%{filter:brightness(1.18)}}
+.fg.bz{background:#3a2c0a;box-shadow:inset 0 0 0 1.5px #ffd166}.fg.bz .ic{color:#ffd166}.fg.bz:hover{background:#4a3a10}
 .jfb{min-height:24px;margin:0;font-weight:700;font-size:16px}.jfb.ok{color:#9be7a4}.jfb.no{color:#ff8a9a}
 .jchip{cursor:default}.jchip.me{border-color:#ffd166}.jchip.off{opacity:.5}
 @media(max-width:600px){#jgame{width:100%}.jform input{font-size:17px}}
@@ -657,7 +666,8 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
       <div class="ans" id="jans"><figure class="pframe"><img id="jansimg" alt=""></figure><small id="jansl"></small><div class="big" id="janst"></div><small id="jwho" class="who"></small></div>
       <div class="overlay" id="jwait"><div class="box"><p class="pre" id="jwaith">YOU'RE IN!</p><p class="hint" id="jwaitt"></p><ol class="rank" id="jrank"></ol><button id="jretry" class="primary" hidden>Reconnect</button></div></div>
     </div>
-    <form id="jform" class="jform" autocomplete="off"><input type="text" id="jguess" maxlength="80" placeholder="Type the anime name…" aria-label="Your answer"><button class="primary" id="jsend">Send</button></form>
+    <div class="jact" id="jact" aria-live="polite"></div>
+    <form id="jform" class="jform" autocomplete="off" hidden><input type="text" id="jguess" maxlength="80" placeholder="Type the anime name…" aria-label="Your answer"><button class="primary" id="jsend">Send</button></form>
     <p class="jfb" id="jfb" role="status"></p>
     <div class="scores" id="jscores"></div>
   </div>
@@ -1495,16 +1505,17 @@ function setupPlayers() {
   $('pmodeP').onclick = () => { SET.mode = 'players'; draw(); }; $('pmodeT').onclick = () => { SET.mode = 'teams'; draw(); };
   $('pminus').onclick = () => { SET.n--; draw(); }; $('pplus').onclick = () => { SET.n++; draw(); };
   $('pstart').onclick = () => {
-    if (NET.mode === 'online') { startOnline(); return; }
-    const team = SET.mode === 'teams';
-    P.players = [...Array(SET.n)].map((_, i) => team
+    const team = SET.mode === 'teams' && NET.mode !== 'online';
+    P.players = NET.mode === 'online' ? NET.list.filter(p => p.online).map(p => ({ name: p.name, av: p.av, score: 0 })) : [...Array(SET.n)].map((_, i) => team
       ? { name: (SET.teams[i].name || '').trim() || `Team ${i + 1}`, color: SET.teams[i].c, team: true, score: 0 }
       : { name: (SET.names[i] || '').trim() || `Player ${i + 1}`, av: avOf(i), score: 0 });
     P.style = $('pstyle').value; P.timer = +$('ptimer').value; P.turnMode = $('pscore').value === 'turns'; SET.scoring = $('pscore').value; P.catchup = $('pcatch').value === '1'; SET.catchup = P.catchup ? 1 : 0;
     P.sur = $('psur').checked && !$('psur').disabled; P.streakOn = $('pstreak').checked; P.stealOn = $('psteal').checked && !$('psteal').disabled && P.players.length > 1;
     SET.sur = $('psur').checked ? 1 : 0; SET.streak = P.streakOn ? 1 : 0; SET.steal = $('psteal').checked ? 1 : 0; P.streak = { i: -1, c: 0 };
     SET.timer = P.timer; SET.style = P.style; SET.styleFor = P.gid; saveSet();
-    P.cur = 0; P.award = []; P.miss = []; $('psetup').classList.remove('on'); setControls(true); SFX.start(); showRound();
+    P.cur = 0; P.award = []; P.miss = []; $('psetup').classList.remove('on'); setControls(true); SFX.start();
+    if (NET.mode === 'online') { NET.started = true; NET.feed = []; NET.buzz = []; $('pfeed').innerHTML = ''; $('pfeed').hidden = false; }
+    showRound(); netSync(true);
   };
   draw(); netUI(); setTimeout(() => $('pstart').focus(), 50);
 }
@@ -1978,7 +1989,7 @@ $('pimg').addEventListener('load', fitPic);
 // The host's browser is the game server. Friends connect straight to it (WebRTC through PeerJS's free broker),
 // so there is nothing to pay for and no server to run. Add ?mocknet to the URL to test with several tabs offline.
 const NET_PFX = 'guessanime-v1-';
-const NET = { mode: 'local', peer: null, code: '', list: [], conns: new Map(), imgs: {}, feed: [], last: {}, started: false };
+const NET = { mode: 'local', peer: null, code: '', list: [], conns: new Map(), imgs: {}, feed: [], last: {}, started: false, buzz: [] };
 const loadPeer = () => new Promise((res, rej) => {
   if (window.Peer) return res(window.Peer);
   if (/mocknet/.test(location.search)) { installMockPeer(); return res(window.Peer); }
@@ -2039,6 +2050,9 @@ async function netOpenRoom() {
   });
 }
 function netCloseRoom() { if (NET.peer) { try { NET.peer.destroy(); } catch (e) {} } NET.peer = null; NET.list = []; NET.started = false; NET.imgs = {}; NET.feed = []; }
+// the three bet sizes offered during a wager (same numbers the host's buttons show)
+function betOpts() { const p = cp(); if (!p) return []; const c = betCap(p);
+  return [['Small', Math.max(1, Math.floor(c * .25))], ['Half', Math.max(1, Math.floor(c * .5))], ['Max!', c]].map(([label, amt]) => ({ label, amt, win: Math.round(amt * (P.wagerMult || multNow())) * bonusX(), lose: wagerLoss(p, amt) })); }
 const renderScoresSafe = () => { if ($('play').classList.contains('on') && P.players.length && NET.started) renderScores(); };
 function hostRecv(conn, d) {
   if (d.t === 'hello') {
@@ -2049,6 +2063,26 @@ function hostRecv(conn, d) {
     else { p.online = true; p.conn = conn; p.av = av; const pp = P.players.find(x => x.name === p.name); if (pp) pp.av = av; }
     conn.sentImg = -1; send(conn, { t: 'welcome', name: p.name, code: NET.code }); SFX.pop();
     netLobby(); renderScoresSafe(); netSync(true); return;
+  }
+  if (d.t === 'act') {
+    const who = NET.list.find(x => x.conn === conn); if (!who || !NET.started || busy() || P.revealed) return;
+    const i = P.players.findIndex(x => x.name === who.name); if (i < 0) return;
+    if (d.a === 'buzz') { // buzz-in mode: first to press gets to answer out loud; the host judges by clicking their name
+      if (P.turnMode || P.award[P.cur]) return; const q = NET.buzz[P.cur] = NET.buzz[P.cur] || []; if (q.includes(i)) return; q.push(i);
+      netFeed({ i, text: q.length === 1 ? 'buzzed first!' : `buzzed #${q.length}`, ok: false, r: P.cur, buzz: true });
+      if (q.length === 1) { SFX.bonus(); Big.banner('{bolt} ' + P.players[i].name, 'buzzed first! Right answer? Click their name.', 'stake', 1600); if (P.timer) setPause(true); }
+      netSync(true); return;
+    }
+    if (!P.turnMode || i !== P.turn) return; // only the player whose turn it is can act
+    if (d.a === 'open' && P.phase === 'open') { if (P.style === 'tiles') { const t = document.querySelector(`#pgrid .tile[data-k="${+d.k}"]:not(.gone)`); if (t) openTile(t); } else step(false); }
+    else if (d.a === 'answer') turnAnswer();
+    else if (d.a === 'skip') turnSkip(false);
+    else if (d.a === 'wager') wagerOpen();
+    else if (d.a === 'bet' && P.phase === 'wager') { const o = betOpts()[+d.n]; if (o) wagerPick(o.amt); }
+    else if (d.a === 'cancel' && P.phase === 'wager') { Stakes.off(); P.phase = 'decide'; renderTurn(); startTimer(); }
+    else if (d.a === 'steal') stealAnswer();
+    else if (d.a === 'pass') stealPass();
+    netSync(true); return;
   }
   if (d.t === 'guess') {
     const who = NET.list.find(x => x.conn === conn); if (!who || !NET.started) return;
@@ -2075,9 +2109,9 @@ function netFeed(g) {
   NET.feed.unshift(g); NET.feed = NET.feed.slice(0, 6);
   const F = $('pfeed'); F.hidden = NET.mode !== 'online'; F.innerHTML = '';
   NET.feed.filter(x => x.r === P.cur).forEach(x => { const p = P.players[x.i]; if (!p) return;
-    const b = document.createElement('button'); b.className = 'fg ' + (x.ok ? 'ok' : 'no'); b.title = x.ok ? 'Correct' : 'Click to accept this answer';
+    const b = document.createElement('button'); b.className = 'fg ' + (x.ok ? 'ok' : x.buzz ? 'bz' : 'no'); b.title = x.ok ? 'Correct' : x.buzz ? 'Right answer? Click to give the points' : 'Click to accept this answer';
     const k = document.createElement('span'); k.className = 'k'; kFill(k, p, x.i);
-    const t = document.createElement('span'); t.textContent = `${p.name}: ${x.text}`; const m = document.createElement('span'); setIc(m, x.ok ? '{check}' : '{close}');
+    const t = document.createElement('span'); t.textContent = x.buzz ? `${p.name} ${x.text}` : `${p.name}: ${x.text}`; const m = document.createElement('span'); setIc(m, x.ok ? '{check}' : x.buzz ? '{bolt}' : '{close}');
     b.append(k, t, m); b.onclick = () => { if (!x.ok && !P.award[P.cur] && !P.revealed) { award(x.i); const c = NET.list.find(y => y.name === p.name); if (c) send(c.conn, { t: 'fb', ok: true, pts: P.award[P.cur].pts }); } };
     F.append(b); });
 }
@@ -2098,7 +2132,11 @@ async function doSync() {
   const aw = P.award[P.cur], st = { t: 'state', phase: ending ? 'end' : 'play', players, round: P.cur, total: P.list.length, cols: P.cols, rows: P.rows, colors: P.colors,
     style: P.style, level: P.level, fx: P.fx, fy: P.fy, bonus: bonusX() > 1, worth: ptsNow(), revealed: !!P.revealed,
     opened: [...document.querySelectorAll('#pgrid .tile.gone')].map(t => +t.dataset.k),
-    answer: P.revealed && P.list[P.cur] ? (P.list[P.cur].answer || '?') : null, who: aw && P.players[aw.player] ? { name: P.players[aw.player].name, av: P.players[aw.player].av, pts: aw.pts } : null };
+    answer: P.revealed && P.list[P.cur] ? (P.list[P.cur].answer || '?') : null,
+    turnMode: !!P.turnMode, turn: P.turnMode && cp() ? cp().name : null, tphase: P.phase || '', free: !!P.freeOpen, stealing: !!P.stealing,
+    skipCost: P.turnMode && cp() ? penSkip(cp()) : 0, wrongCost: P.turnMode && cp() ? penWrong(cp()) : 0, mult: P.turnMode ? multNow() : 0,
+    canBet: !!(P.turnMode && cp() && cp().score > 0 && multNow() > 0), bets: P.turnMode && P.phase === 'wager' ? betOpts() : null,
+    wager: P.wager ? { amt: P.wager.amt, mult: P.wager.mult } : null, buzz: (NET.buzz[P.cur] || []).map(k => P.players[k] ? P.players[k].name : ''), who: aw && P.players[aw.player] ? { name: P.players[aw.player].name, av: P.players[aw.player].av, pts: aw.pts } : null };
   if (!ending && P.list[P.cur]) { const img = await roundImg(P.cur); conns.forEach(c => { if (c.sentImg !== P.cur) { send(c, { t: 'img', round: P.cur, data: img }); c.sentImg = P.cur; } }); }
   conns.forEach(c => send(c, st));
 }
@@ -2107,20 +2145,12 @@ function netUI() {
   const on = NET.mode === 'online';
   $('pnetL').setAttribute('aria-pressed', !on); $('pnetO').setAttribute('aria-pressed', on);
   document.querySelector('#psetup .box').classList.toggle('online', on); $('proom').hidden = !on;
-  if (on) { NET.started = false; $('pscore').value = 'buzz'; $('pscore').dispatchEvent(new Event('change')); $('phint').textContent = 'Friends type their answers on their own screen. The first right answer wins the points still on the board. Click a guess in the list to accept a near miss.'; netOpenRoom(); netLobby(); }
+  if (on) { NET.started = false; netOpenRoom(); netLobby(); }
   else { $('pstart').disabled = false; }
 }
 $('pnetL').onclick = () => { NET.mode = 'local'; netCloseRoom(); netUI(); };
 $('pnetO').onclick = () => { NET.mode = 'online'; netUI(); };
 $('rcopy').onclick = async () => { try { await navigator.clipboard.writeText(joinLink()); $('rstat').textContent = 'Link copied. Send it to your friends.'; } catch (e) { $('rstat').textContent = 'Copy is blocked here. The code is ' + NET.code + '.'; } };
-function startOnline() {
-  P.players = NET.list.filter(p => p.online).map(p => ({ name: p.name, av: p.av, score: 0 }));
-  P.style = $('pstyle').value; P.timer = +$('ptimer').value; P.turnMode = false; P.catchup = $('pcatch').value === '1';
-  P.sur = false; P.streakOn = $('pstreak').checked; P.stealOn = false; P.streak = { i: -1, c: 0 };
-  SET.timer = P.timer; SET.style = P.style; SET.styleFor = P.gid; saveSet();
-  NET.started = true; NET.feed = []; P.cur = 0; P.award = []; P.miss = []; $('psetup').classList.remove('on'); $('pfeed').hidden = false; $('pfeed').innerHTML = '';
-  setControls(true); SFX.start(); showRound(); netSync(true);
-}
 
 // ==================== PLAYER SCREEN (friends who join) ====================
 const J = { peer: null, conn: null, name: '', av: '', imgs: {}, st: null, round: -1, raf: 0, code: '' };
@@ -2175,6 +2205,7 @@ function jRender() {
   const st = J.st; if (!st) return;
   jChips($('jscores'), st.players);
   const W = $('jwait'), wt = $('jwaitt');
+  if (st.phase === 'lobby' || st.phase === 'end') $('jact').innerHTML = '';
   if (st.phase === 'lobby') { W.classList.add('on'); $('jwaith').textContent = "YOU'RE IN!"; wt.textContent = 'Waiting for the host to start…'; $('jrank').innerHTML = ''; $('jform').hidden = true; $('jinfo').textContent = ''; return; }
   if (st.phase === 'end') {
     W.classList.add('on'); $('jwaith').textContent = "THAT'S A WRAP!"; wt.textContent = ''; $('jform').hidden = true; $('jans').classList.remove('on');
@@ -2183,7 +2214,7 @@ function jRender() {
       const s = document.createElement('span'); s.className = 'p'; s.textContent = p.score + ' pts'; li.append(m, n, s); R.append(li); });
     return;
   }
-  W.classList.remove('on'); $('jform').hidden = false; $('jrank').innerHTML = '';
+  W.classList.remove('on'); $('jform').hidden = true; $('jrank').innerHTML = ''; jActions(st);
   setIc($('jinfo'), `Round ${st.round + 1} of ${st.total} · worth ${st.worth}` + (st.bonus ? '   {star} Bonus ×2' : ''));
   const im = $('jimg');
   if (J.round !== st.round) { J.round = st.round; $('jfb').textContent = ''; $('jfb').className = 'jfb'; $('jguess').value = ''; im.removeAttribute('src'); $('jgrid').innerHTML = ''; }
@@ -2191,7 +2222,9 @@ function jRender() {
   const G = $('jgrid');
   if (st.style === 'tiles') {
     if (G.children.length !== st.cols * st.rows) { G.innerHTML = ''; G.style.gridTemplateColumns = `repeat(${st.cols},1fr)`; G.style.gridTemplateRows = `repeat(${st.rows},1fr)`; G.style.setProperty('--cols', st.cols); G.style.setProperty('--rows', st.rows);
-      for (let k = 0; k < st.cols * st.rows; k++) { const t = document.createElement('span'); t.className = 'tile'; t.textContent = k + 1; paint(t, Math.floor(k / st.cols) + k % st.cols, st.colors); G.append(t); } }
+      for (let k = 0; k < st.cols * st.rows; k++) { const t = document.createElement('span'); t.className = 'tile'; t.textContent = k + 1; paint(t, Math.floor(k / st.cols) + k % st.cols, st.colors);
+        t.onclick = () => { const s2 = J.st; if (s2 && s2.turnMode && s2.turn === J.name && s2.tphase === 'open' && !s2.revealed && !t.classList.contains('gone')) { t.classList.add('gone'); jAct('open', { k }); } }; G.append(t); } }
+    G.classList.toggle('mine', !!(st.turnMode && st.turn === J.name && st.tphase === 'open' && !st.revealed));
     const open = new Set(st.opened); [...G.children].forEach((t, k) => t.classList.toggle('gone', st.revealed || open.has(k)));
     im.style.filter = ''; im.style.transform = ''; $('jspot').hidden = true;
   } else {
@@ -2209,7 +2242,40 @@ function jRender() {
   } else A.classList.remove('on');
   const done = st.revealed || !!st.who; $('jguess').disabled = $('jsend').disabled = done;
   $('jguess').placeholder = done ? 'Wait for the next round…' : 'Type the anime name…';
-  if (!done && document.activeElement !== $('jguess') && !matchMedia('(pointer:coarse)').matches) $('jguess').focus();
+}
+function jAct(a, extra) { if (!J.conn) return; send(J.conn, Object.assign({ t: 'act', a }, extra || {})); SFX.pop(); }
+// what this player can do right now
+function jActions(st) {
+  const A = $('jact'); A.innerHTML = '';
+  const msg = (t, cls) => { const p = document.createElement('p'); p.className = 'jmsg' + (cls ? ' ' + cls : ''); setIc(p, t); A.append(p); return p; };
+  const btn = (label, cls, a, extra, sub, dis) => { const b = document.createElement('button'); b.className = cls || ''; setIc(b, label);
+    if (sub) { const s2 = document.createElement('small'); s2.textContent = sub; b.append(s2); } b.disabled = !!dis; b.onclick = () => { b.disabled = true; jAct(a, extra); }; A.append(b); return b; };
+  if (st.revealed || st.who) { msg('Get ready for the next round…'); return; }
+  if (!st.turnMode) { // buzz in
+    const pos = (st.buzz || []).indexOf(J.name);
+    if (pos >= 0) msg(pos === 0 ? '{bolt} You buzzed first! Say your answer.' : `{bolt} You buzzed #${pos + 1}. Wait for the host.`, 'hot');
+    else { const b = btn('{bolt} BUZZ!', 'primary jbuzz', 'buzz'); if ((st.buzz || []).length) { const s2 = document.createElement('small'); s2.textContent = `${st.buzz[0]} buzzed first`; b.append(s2); } }
+    return;
+  }
+  const me = st.turn === J.name, ph = st.tphase;
+  if (!me) {
+    const who = st.turn || 'Someone';
+    msg(ph === 'judge' ? (st.stealing ? `{mask} ${who} is trying to steal…` : st.wager ? `{dice} ${who} bet ${st.wager.amt}. Answering…` : `${who} is answering…`)
+      : ph === 'wager' ? `{dice} ${who} is placing a bet…` : ph === 'steal' ? `{mask} ${who} has a steal chance…` : `It's ${who}'s turn`);
+    return;
+  }
+  if (ph === 'open') { if (st.style === 'tiles') msg(st.free ? '{fast} Free tile! Tap another one.' : 'Your turn! Tap a tile to open it.', 'hot'); else btn('{search}Reveal more', 'primary', 'open'); }
+  else if (ph === 'decide') {
+    msg('Your turn! Answer, skip or bet?', 'hot');
+    btn('{check}Answer', 'primary', 'answer', null, `wrong −${st.wrongCost}`);
+    btn('{skip}Skip', '', 'skip', null, st.skipCost ? `−${st.skipCost}` : 'free');
+    btn(`{dice}Wager ×${st.mult}`, 'gold', 'wager', null, st.canBet ? 'win big' : 'need points', !st.canBet);
+  } else if (ph === 'wager') {
+    msg(`How much will you bet? Right = bet ×${st.mult} extra`, 'hot');
+    (st.bets || []).forEach((o, n) => btn(`${o.label} · ${o.amt}`, n === 2 ? 'no' : 'gold', 'bet', { n }, `+${o.win} / −${o.lose}`));
+    btn('Cancel', '', 'cancel');
+  } else if (ph === 'judge') msg(st.stealing ? '{mask} Say your steal answer out loud!' : st.wager ? `{dice} Bet ${st.wager.amt}! Say your answer out loud.` : 'Say your answer out loud! The host will judge it.', 'hot');
+  else if (ph === 'steal') { msg('{mask} Steal chance! One guess, no tile.', 'hot'); btn('{mask}Steal!', 'steal', 'steal'); btn('Pass', '', 'pass'); }
 }
 function jFit() { const im = $('jimg'), a = im.naturalWidth / im.naturalHeight, s = 16 / 9; let w = 100, h = 100; if (a && isFinite(a)) { if (a > s) h = s / a * 100; else w = a / s * 100; }
   [im, $('jgrid')].forEach(el => { el.style.inset = 'auto'; el.style.left = (100 - w) / 2 + '%'; el.style.top = (100 - h) / 2 + '%'; el.style.width = w + '%'; el.style.height = h + '%'; }); }
