@@ -496,6 +496,71 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
 .settings .custom .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
 @media(max-width:1060px){.edgrid{grid-template-columns:220px minmax(0,1fr)}.settings{grid-column:1/-1;position:static;max-height:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 24px}}
 @media(max-width:720px){.edgrid{grid-template-columns:1fr}.side{position:static;max-height:none}.center{order:-1}.edact{width:100%}.edact .big{flex:1}.pvbar input{flex:1 1 calc(100% - 112px)}.pvbar .icon:not(.star){flex:1 1 28%}}
+/* home: game modes */
+#home{margin-top:28px}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.mode{display:flex;flex-direction:column;padding:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;min-height:0;transition:transform .15s,box-shadow .15s}
+.mode:hover{background:var(--card);transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.4),0 0 0 2px #e63e6d}
+.mcover{position:relative;display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#2b2560,#7a2f6a);overflow:hidden}
+.mcover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr)}
+.mgrid i{display:grid;place-items:center;font:400 clamp(14px,2.2vw,22px) "Archivo Black",sans-serif;font-style:normal;outline:2px solid #0d0b1e;outline-offset:-1px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.mgrid i.o{opacity:0}
+.mbody{display:grid;gap:6px;padding:16px 18px 18px}.mbody b{font:400 22px "Archivo Black",sans-serif}.mbody span{color:var(--mut);font-size:14px;font-weight:400}.mbody small{color:#ffd166;font-size:13px;font-weight:600}
+.homejoin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:26px;color:var(--mut);font-size:14px}
+.crumb{display:flex;align-items:center;gap:8px;margin:22px 0 0;color:var(--mut);font-size:14px}.crumb b{color:var(--ink);font-weight:600}.crumb .ic{transform:scaleX(-1)}
+.crumb+.tabs{margin-top:8px}
+#gs.shake{animation:bigshake .5s}
+#gs.redflash::after{content:"";position:fixed;inset:0;background:rgba(255,0,0,.35);pointer-events:none;z-index:29;animation:fadeout .7s forwards}
+#gs.goldflash::after{content:"";position:fixed;inset:0;background:rgba(255,215,80,.35);pointer-events:none;z-index:29;animation:fadeout .8s forwards}
+/* ---------- answer reveal: a quiet gold lower-third that leaves the picture visible ---------- */
+#gsAns.ans{left:0;right:0;top:auto;bottom:0;transform:none;max-width:none;border:0;border-radius:0;
+  padding:clamp(34px,9cqh,84px) 24px clamp(12px,3.4cqh,26px);text-align:center;
+  background:linear-gradient(to top,rgba(9,7,14,.94) 0%,rgba(9,7,14,.82) 38%,rgba(9,7,14,.45) 70%,transparent 100%)}
+#gsAns.ans.on{display:block;animation:luxin .8s cubic-bezier(.2,.8,.2,1)}
+#gsAns small#gsAnsL{display:flex;align-items:center;justify-content:center;gap:14px;color:#D9B46A;font:600 clamp(10px,1.25cqw,14px)/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase}
+#gsAnsL::before,#gsAnsL::after{content:"";height:1px;width:clamp(36px,9cqw,140px);background:linear-gradient(90deg,transparent,#D9B46A)}
+#gsAnsL::after{background:linear-gradient(90deg,#D9B46A,transparent)}
+#gsAnsL .ic{color:#F3D58A}
+#gsAns .big#gsAnsT{font:700 clamp(28px,5.6cqw,80px)/1.04 "Cormorant Garamond",Georgia,serif;letter-spacing:.005em;margin:clamp(6px,1.4cqh,14px) auto clamp(6px,1.2cqh,12px);max-width:92%;
+  background:linear-gradient(180deg,#FFFBEF 0%,#F6E3B0 52%,#CFA855 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 14px rgba(0,0,0,.55))}
+#gsAns .who#gsWho{display:inline-flex;align-items:center;gap:10px;margin:0;color:#EDE6D3!important;font:500 clamp(12px,1.5cqw,18px) Inter,sans-serif;letter-spacing:.02em}
+#gsWho b{color:#F3D58A;font-weight:700}
+#gsWho .wav{width:clamp(22px,3cqw,34px);height:clamp(22px,3cqw,34px);border-radius:8px;display:grid;place-items:center;box-shadow:0 0 0 1.5px #D9B46A}
+#gsWho .wav svg{width:90%;height:90%}
+/* answer reveal as its own frame: the full picture in a frame, the answer underneath */
+#gsAns.ans{inset:0;padding:clamp(12px,3.5cqh,32px) 4cqw clamp(12px,3cqh,28px);flex-direction:column;align-items:center;justify-content:center;gap:0;
+  background:radial-gradient(ellipse at 50% 38%,#221d40 0%,#0c0a18 72%)}
+#gsAns.ans.on{display:flex;animation:none}
+#gsAns .pframe{margin:0 0 clamp(10px,3cqh,26px);flex:0 1 auto;min-height:0;display:flex;animation:frameIn .6s cubic-bezier(.2,.8,.2,1) both}
+#gsAns .pframe img{display:block;max-width:84cqw;max-height:60cqh;width:auto;height:auto;object-fit:contain;border-radius:8px;
+  box-shadow:0 0 0 1px rgba(217,180,106,.55),0 0 0 7px #16132b,0 0 0 8px rgba(217,180,106,.3),0 26px 60px rgba(0,0,0,.6)}
+#gsAns small#gsAnsL,#gsAns .big#gsAnsT,#gsAns .who#gsWho{animation:luxin .6s .25s cubic-bezier(.2,.8,.2,1) both}
+#gsAns .big#gsAnsT{font-size:clamp(24px,4.4cqw,62px);margin:clamp(4px,1cqh,10px) auto}
+/* Guess something */
+.gscover{background:radial-gradient(circle at 30% 30%,#3a86ff,#2b2560 55%,#13102a);display:grid;place-items:center}
+.gsq{font:400 clamp(70px,11vw,120px)/1 "Archivo Black",sans-serif;color:#fff;text-shadow:0 8px 0 rgba(0,0,0,.3);transform:rotate(-8deg)}
+.gstag{position:absolute;top:12px;right:12px;font:700 11px Inter,sans-serif;letter-spacing:.12em;background:#9be7a4;color:#0d0b1e;border-radius:6px;padding:3px 8px}
+.gsv{z-index:13}.gsname{font:400 18px "Archivo Black",sans-serif}
+.gslobby{width:min(100%,760px);text-align:center}.gslobby .hint{margin:6px auto}.gslobby h2{margin:0}
+.gsgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:10px}
+.gsg{display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:14px;background:#141130;text-align:left;min-height:0}
+.gsg img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;display:block}.gsg span{display:grid;padding:8px 10px 10px}.gsg small{color:var(--mut)}
+.gsg:hover{box-shadow:0 0 0 2px #e63e6d}
+#gsRoomBox{display:grid;gap:10px;justify-items:center}#gsRoomBox[hidden]{display:none}
+.gsplay{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+#gsStage{flex:none}#gsStage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gspanel{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:52px;width:min(100%,900px)}
+.gspanel button{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;justify-content:center}.gspanel button small{font-size:11px;opacity:.75}
+.gspanel .ok{background:#1f8a4c}.gspanel .ok:hover{background:#25a35a}.gspanel .no{background:#a3263f}.gspanel .no:hover{background:#c02e4b}
+.gsmsg{width:100%;text-align:center;margin:0;color:#ffd166;font-weight:700}.gsmsg.who{color:var(--mut);font-weight:500}
+.gsguess{width:100%;text-align:center;font:400 clamp(22px,3.4vw,40px)/1.15 "Archivo Black",sans-serif;overflow-wrap:anywhere}
+.gshint{width:100%;text-align:center;margin:0 0 4px;color:var(--mut);font-size:13px}
+.gspanel .rank{width:min(100%,560px)}
+.chip.out{opacity:.55}.chip.out .ord{color:#ff8a9a}
+
+#editor.gsmode .tileonly,#editor.gsmode #dlBtn{display:none}
+.gscover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}.gscover .gsq,.gscover .gstag{position:relative;z-index:1}.gscover .gstag{position:absolute}
 </style>
 </head>
 <body>
@@ -504,16 +569,31 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
   <header>
     <div class="brand"><p class="pre">Guess the</p>
     <div class="word" id="logo" aria-label="ANIME"><span>A</span><span>N</span><span>I</span><span>M</span><span>E</span></div></div>
-    <p>Turn screenshots into a guessing game. Play it here or download it as a PowerPoint.</p>
+    <p id="htag">Pick a mode to play with friends.</p>
   </header>
-  <div class="tabs">
+  <!-- HOME: one card per game mode -->
+  <section id="home">
+    <div class="modes" id="modes">
+      <button class="mode" id="modeHidden" aria-label="Hidden picture mode">
+        <span class="mcover" id="mcover"></span>
+        <span class="mbody"><b>Hidden picture</b><span>A picture hides behind numbered tiles. Open them one by one and guess the anime first.</span><small id="mcount"></small></span>
+      </button>
+      <button class="mode" id="modeGS" aria-label="Guess something mode, online">
+        <span class="mcover gscover"><span class="gsq">?</span><span class="gstag">ONLINE</span></span>
+        <span class="mbody"><b>Guess something</b><span>The whole picture shows. Race to buzz, type where it's from, and the host says if you're right.</span><small id="mcount2"></small></span>
+      </button>
+    </div>
+    <div class="homejoin"><span>Got a room code from a friend?</span><button id="homeJoin" class="alt">Join a game</button></div>
+  </section>
+  <nav class="crumb" id="crumb" hidden><button id="toHome" class="ghost small"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg>All modes</button><span>/</span><b id="crumbName">Hidden picture</b></nav>
+  <div class="tabs" id="tabs" hidden>
     <button id="tabGal" aria-pressed="true">My games</button>
     <button id="tabNew" aria-pressed="false">+ New game</button>
     <button id="tabJoin" aria-pressed="false">Join a game</button>
   </div>
 
   <!-- GALLERY -->
-  <section id="gallery">
+  <section id="gallery" hidden>
     <div class="row galbar">
       <button id="impBtn" class="ghost"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Import game file</button>
       <button id="expAllBtn" class="ghost"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>Back up all games</button>
@@ -552,7 +632,7 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
         <p class="pvtip">The file name becomes the answer: <b>05 Attack_on_Titan.jpg</b> becomes “Attack on Titan”.</p>
       </div>
       <aside class="settings" aria-label="Game settings">
-        <div class="panel">
+        <div class="panel tileonly">
           <h3>Board</h3>
           <div class="row">
             <select id="grid" aria-label="Board size">
@@ -564,12 +644,12 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
             <span class="row" id="customGrid" hidden><input type="number" id="gcols" min="2" max="10" value="8" aria-label="Columns"> × <input type="number" id="grows" min="2" max="8" value="6" aria-label="Rows"><small id="gtot" style="color:var(--mut)"></small></span>
           </div>
         </div>
-        <div class="panel">
+        <div class="panel tileonly">
           <h3>Tile colors</h3>
           <div class="themes" id="themes"></div>
           <div class="custom"><span>Custom</span><span id="pickers" class="row"></span><span class="sep" aria-hidden="true"></span><input type="color" id="onecolor" title="One color for all tiles" aria-label="One color for all tiles"></div>
         </div>
-        <div class="panel">
+        <div class="panel tileonly">
           <h3>Reveal style</h3>
           <div class="themes styles" id="styles"></div>
           <p class="note">You can still change this before each game. The PowerPoint always uses tiles.</p>
@@ -654,6 +734,31 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
     <div class="row" style="margin-bottom:12px"><button id="sheetShow"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Show all</button><button id="sheetCopy"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg>Copy as text</button><button id="sheetDl" class="alt" style="font-size:15px;padding:0 16px">⬇ Download sheet</button></div>
     <ol class="sheet" id="sheetList"></ol>
     <p class="status" id="sheetStatus" role="status"></p>
+  </div>
+</div>
+<div id="gs" class="jv gsv" hidden>
+  <div class="jtop"><div class="brand"><b class="gsname">Guess something</b></div><span id="gsInfo" class="jstat"></span><span id="gsRoom" class="jstat"></span><button id="gsMute" class="icon" aria-label="Sound"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg></button><button id="gsExit">Exit</button></div>
+  <div id="gsLobby" class="jcard gslobby">
+    <div id="gsPick"><h2>Pick a picture set</h2><p class="hint">Any game from Hidden picture works here. Its answers are what players need to guess.</p><div class="gsgames" id="gsGames"></div></div>
+    <div id="gsRoomBox" hidden>
+      <h2 id="gsTitle"></h2>
+      <p class="hint">Friends open the link, or press <b>Join a game</b> on this site and type the code.</p>
+      <div class="rcode" id="gsCode">·····</div>
+      <div class="row" style="justify-content:center"><button id="gsCopy"><svg class="ic" aria-hidden="true"><use href="#i-paste"/></svg>Copy invite link</button></div>
+      <p class="hint" id="gsStat"></p>
+      <div class="rjoined" id="gsJoined"></div>
+      <label class="sel" style="justify-content:center">Points per picture <select id="gsPts"><option value="10" selected>10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option></select></label>
+      <button class="primary big" id="gsStart" disabled>Start game</button>
+    </div>
+  </div>
+  <div id="gsPlay" class="gsplay" hidden>
+    <div class="stage jstage" id="gsStage">
+      <img id="gsImg" alt="">
+      <canvas id="gsfx" class="jfx" aria-hidden="true"></canvas>
+      <div class="ans" id="gsAns"><figure class="pframe"><img id="gsAnsImg" alt=""></figure><small id="gsAnsL"></small><div class="big" id="gsAnsT"></div><small id="gsWho" class="who"></small></div>
+    </div>
+    <div class="gspanel" id="gsPanel" aria-live="polite"></div>
+    <div class="scores" id="gsScores"></div>
   </div>
 </div>
 <div id="jv" class="jv" hidden>
@@ -891,12 +996,19 @@ const delGame = async id => { await tx('readwrite', s => s.delete(id)); try { aw
 // ---------- editor state ----------
 let game = null; // {id, name, cols, rows, colors, theme}
 let rounds = []; // {blob, url, answer, small}
-const newGame = () => ({ id: 'g' + Date.now(), name: 'Anime Night', grid: '5x5', colors: THEMES.Party.slice(), theme: 'Party', style: 'tiles', cover: null });
+let MODE = 'hidden'; // which mode's library and editor are open
+const modeOf = g => (g && g.mode === 'gs' ? 'gs' : 'hidden');
+const MODE_NAME = { hidden: 'Hidden picture', gs: 'Guess something' };
+const newGame = () => ({ mode: MODE, id: 'g' + Date.now(), name: 'Anime Night', grid: '5x5', colors: THEMES.Party.slice(), theme: 'Party', style: 'tiles', cover: null });
 const nameToAnswer = n => n.replace(/\.[^.]+$/, '').replace(/^\s*\d+\s*[-_.)]*\s*/, '').replace(/[_\-.]+/g, ' ').replace(/\s+/g, ' ').trim() || 'Answer';
 let dirty = false;
 const setStatus = t => { $('status').textContent = t; };
 
 function show(view) {
+  $('editor').classList.toggle('gsmode', MODE === 'gs'); $('crumbName').textContent = MODE_NAME[MODE];
+  setIc($('playBtn'), MODE === 'gs' ? '{team}Open room' : '{play}Play');
+  $('home').hidden = view !== 'home'; $('tabs').hidden = $('crumb').hidden = view === 'home';
+  $('htag').textContent = view === 'home' ? 'Pick a mode to play with friends.' : 'Turn screenshots into a guessing game. Play it here or download it as a PowerPoint.';
   $('gallery').hidden = view !== 'gal'; $('editor').hidden = view !== 'ed';
   $('tabGal').setAttribute('aria-pressed', view === 'gal'); $('tabNew').setAttribute('aria-pressed', view === 'ed' && !game.saved);
   window.scrollTo(0, 0);
@@ -966,7 +1078,7 @@ function renderPv() {
   }
   B.hidden = false;
   const im = document.createElement('img'); im.alt = 'Screenshot for round ' + (sel + 1); setImg(im, r.url, r.blob); P.append(im);
-  const style = game.style || 'tiles';
+  const style = game.mode === 'gs' ? 'plain' : (game.style || 'tiles');
   if (style === 'tiles') {
     const [c, rw] = gridVal().split('x').map(Number), G = document.createElement('div'); G.className = 'pvgrid';
     G.style.gridTemplateColumns = `repeat(${c},1fr)`; G.style.gridTemplateRows = `repeat(${rw},1fr)`; G.style.setProperty('--cols', c); G.style.setProperty('--rows', rw);
@@ -974,7 +1086,7 @@ function renderPv() {
     P.append(G);
   } else if (style === 'blur') { im.style.filter = 'blur(16px)'; im.style.transform = 'scale(1.08)'; }
   else if (style === 'zoom') { im.style.transform = 'scale(2.6)'; im.style.transformOrigin = '38% 42%'; }
-  else { const sp = document.createElement('div'); sp.className = 'pvspot'; P.append(sp); }
+  else if (style === 'spot') { const sp = document.createElement('div'); sp.className = 'pvspot'; P.append(sp); }
   const tag = document.createElement('span'); tag.className = 'pvtag'; setIc(tag, `Round ${sel + 1} of ${rounds.length}` + (r.bonus ? '   {star} Bonus ×2' : '')); $('pvhead').append(tag);
 
   const n = document.createElement('span'); n.className = 'num'; n.textContent = sel + 1; paint(n, sel, game.colors);
@@ -1032,7 +1144,7 @@ function setGrid(v) {
 }
 function openEditor(g) {
   rounds.forEach(r => URL.revokeObjectURL(r.url));
-  game = g ? { id: g.id, name: g.name, grid: g.grid, colors: g.colors.slice(), theme: g.theme, style: g.style || 'tiles', cover: g.cover || null, saved: true } : newGame();
+  game = g ? { mode: modeOf(g), id: g.id, name: g.name, grid: g.grid, colors: g.colors.slice(), theme: g.theme, style: g.style || 'tiles', cover: g.cover || null, saved: true } : newGame();
   rounds = g ? g.rounds.map(r => ({ blob: r.blob, url: URL.createObjectURL(r.blob), answer: r.answer, small: r.small, bonus: !!r.bonus })) : [];
   $('gname').value = game.name; setGrid(game.grid); dirty = false; setStatus('');
   sel = 0; renderColors(); renderStyles(); renderList(); renderCover(); show('ed');
@@ -1040,7 +1152,7 @@ function openEditor(g) {
 async function saveGame() {
   game.name = $('gname').value.trim() || 'Untitled game'; game.grid = gridVal();
   try {
-    await putGame({ id: game.id, name: game.name, grid: game.grid, colors: game.colors, theme: game.theme, updated: Date.now(), rounds: rounds.map(r => ({ blob: r.blob, answer: r.answer, small: r.small, bonus: !!r.bonus })), style: game.style || 'tiles', cover: game.cover || null });
+    await putGame({ mode: game.mode === 'gs' ? 'gs' : undefined, id: game.id, name: game.name, grid: game.grid, colors: game.colors, theme: game.theme, updated: Date.now(), rounds: rounds.map(r => ({ blob: r.blob, answer: r.answer, small: r.small, bonus: !!r.bonus })), style: game.style || 'tiles', cover: game.cover || null });
     game.saved = true; dirty = false; setStatus(`Saved “${game.name}” to your gallery.`); return true;
   } catch (e) { setStatus('Could not save here. Your browser may be blocking storage for this page.'); return false; }
 }
@@ -1110,7 +1222,7 @@ async function renderGallery() {
   const G = $('gal'); G.innerHTML = '';
   const nb = document.createElement('button'); nb.className = 'card new'; nb.textContent = '+ New game'; nb.onclick = () => openEditor(null); G.append(nb);
   let games = [];
-  try { games = await allGames(); } catch (e) { $('gstatus').textContent = 'Saving is not available in this browser, but you can still make and play games.'; }
+  try { games = (await allGames()).filter(g => modeOf(g) === MODE); } catch (e) { $('gstatus').textContent = 'Saving is not available in this browser, but you can still make and play games.'; }
   games.sort((a, b) => b.updated - a.updated);
   for (const g of games) {
     const c = document.createElement('article'); c.className = 'card';
@@ -1121,7 +1233,7 @@ async function renderGallery() {
     g.colors.forEach(c0 => { const i = document.createElement('i'); i.style.background = c0; mini.append(i); });
     const body = document.createElement('div'); body.className = 'body';
     const h = document.createElement('h3'); h.textContent = g.name;
-    const m = document.createElement('div'); m.className = 'meta'; m.textContent = `${g.rounds.length} round${g.rounds.length > 1 ? 's' : ''}, ${g.grid.replace('x', '×')} board`;
+    const m = document.createElement('div'); m.className = 'meta'; m.textContent = MODE === 'gs' ? `${g.rounds.length} picture${g.rounds.length > 1 ? 's' : ''}` : `${g.rounds.length} round${g.rounds.length > 1 ? 's' : ''}, ${g.grid.replace('x', '×')} board`;
     const btns = document.createElement('div'); btns.className = 'btns';
     const B = (t, cls, fn) => { const b = document.createElement('button'); setIc(b, t); if (cls) b.className = cls; b.onclick = fn; return b; };
     const more = document.createElement('div'); more.className = 'more'; more.hidden = true;
@@ -1131,7 +1243,7 @@ async function renderGallery() {
     more.append(
       ib('{trophy}Scores', 'High scores and matches', () => openRecords(g)),
       ib('{sheet}Answers', 'Answer sheet', () => openSheet(g.name, g.rounds)),
-      ib('{save}PowerPoint', 'Download PowerPoint', () => download(g.name, g.rounds, g.grid, g.colors, t => $('gstatus').textContent = t)),
+      ...(MODE === 'gs' ? [] : [ib('{save}PowerPoint', 'Download PowerPoint', () => download(g.name, g.rounds, g.grid, g.colors, t => $('gstatus').textContent = t))]),
       ib('{save}Save file', 'Save this game as a file', () => exportGames([g], g.name)),
       ib('Delete', 'Delete this game', () => {
         if (more.querySelector('.ask')) return;
@@ -1140,11 +1252,11 @@ async function renderGallery() {
         more.append(a);
       }, 'danger'));
     btns.append(
-      B('{play}Play', 'primary', () => startPlay(g.rounds.map(r => ({ url: URL.createObjectURL(r.blob), blob: r.blob, answer: r.answer, bonus: !!r.bonus })), g.grid, g.colors, g.id, g.style)),
+      MODE === 'gs' ? B('{team}Open room', 'primary', () => openGS(g)) : B('{play}Play', 'primary', () => startPlay(g.rounds.map(r => ({ url: URL.createObjectURL(r.blob), blob: r.blob, answer: r.answer, bonus: !!r.bonus })), g.grid, g.colors, g.id, g.style)),
       B('Edit', '', () => openEditor(g)), tog);
     const best = document.createElement('div'); best.className = 'best';
     getRecords(g.id).then(recs => { const hs = highScores(recs); best.textContent = hs.length ? `Best: ${hs[0].name}, ${hs[0].score} pts` : ''; });
-    body.append(mini, h, m, best, btns, more); c.append(cov, body); G.append(c);
+    body.append(...(MODE === 'gs' ? [] : [mini]), h, m, best, btns, more); c.append(cov, body); G.append(c);
   }
   paintLogo(games[0] ? games[0].colors : THEMES.Party);
 }
@@ -1159,7 +1271,7 @@ async function exportGames(games, label) {
   try {
     gsay('Packing your game file…');
     const out = [];
-    for (const g of games) out.push({ name: g.name, grid: g.grid, colors: g.colors, theme: g.theme, style: g.style || 'tiles', updated: g.updated,
+    for (const g of games) out.push({ mode: modeOf(g), name: g.name, grid: g.grid, colors: g.colors, theme: g.theme, style: g.style || 'tiles', updated: g.updated,
       cover: g.cover ? { type: g.cover.type, data: await blobToB64(g.cover) } : null,
       rounds: await Promise.all(g.rounds.map(async r => ({ answer: r.answer, small: !!r.small, bonus: !!r.bonus, type: r.blob.type, data: await blobToB64(r.blob) }))) });
     const json = JSON.stringify({ app: 'guess-the-anime', version: 1, exported: Date.now(), games: out });
@@ -1178,7 +1290,7 @@ async function importFiles(files) {
         gsay(`Importing “${g.name}”…`);
         const colors = Array.isArray(g.colors) && g.colors.length === 5 ? g.colors : THEMES.Party.slice();
         await putGame({ id: 'g' + Date.now() + Math.random().toString(36).slice(2, 6), // always a new copy, never overwrites
-          name: String(g.name || 'Imported game'), grid: /^\d+x\d+$/.test(g.grid) ? g.grid : '5x5', colors, theme: g.theme || 'Custom', style: g.style || 'tiles', updated: Date.now(), cover: g.cover && g.cover.data ? b64ToBlob(g.cover.data, g.cover.type) : null,
+          mode: g.mode === 'gs' ? 'gs' : undefined, name: String(g.name || 'Imported game'), grid: /^\d+x\d+$/.test(g.grid) ? g.grid : '5x5', colors, theme: g.theme || 'Custom', style: g.style || 'tiles', updated: Date.now(), cover: g.cover && g.cover.data ? b64ToBlob(g.cover.data, g.cover.type) : null,
           rounds: g.rounds.map(r => ({ blob: b64ToBlob(r.data, r.type), answer: String(r.answer || ''), small: !!r.small, bonus: !!r.bonus })) });
         added++;
       }
@@ -1377,7 +1489,7 @@ const Big = (() => {
     clear() { P_ = []; E_ = []; }
   };
 })();
-const fxRoot = () => ($('jv') && !$('jv').hidden ? $('jv') : $('play'));
+const fxRoot = () => ($('jv') && !$('jv').hidden ? $('jv') : $('gs') && !$('gs').hidden ? $('gs') : $('play'));
 function screenFx(cls, ms = 600) { const p = fxRoot(); p.classList.remove(cls); void p.offsetWidth; p.classList.add(cls); setTimeout(() => p.classList.remove(cls), ms); }
 function rollChip(i, from, to, ms = 1200) {
   const el = $('pscores').children[i] && $('pscores').children[i].querySelector('.s'); if (!el) return;
@@ -1413,7 +1525,7 @@ const mkConfetti = cv => {
 };
 const Confetti = mkConfetti($('fx')), JConfetti = mkConfetti($('jfx'));
 function floatText(el, text, cls) { if (reduced || !el) return; const r = el.getBoundingClientRect(), f = document.createElement('div'); f.className = 'float' + (cls ? ' ' + cls : ''); setIc(f, text); f.style.left = r.left + r.width / 2 - 20 + 'px'; f.style.top = r.top - 10 + 'px'; document.body.append(f); setTimeout(() => f.remove(), 1200); }
-function flash() { if (reduced) return; const st = fxRoot() === $('jv') ? $('jstage') : document.querySelector('#play .stage'); st.classList.remove('flash'); void st.offsetWidth; st.classList.add('flash'); }
+function flash() { if (reduced) return; const r = fxRoot(), st = r === $('jv') ? $('jstage') : r === $('gs') ? $('gsStage') : document.querySelector('#play .stage'); st.classList.remove('flash'); void st.offsetWidth; st.classList.add('flash'); }
 const syncMute = () => { setIc($('pmute'), SFX.muted ? '{mute}' : '{sound}'); $('pmute').setAttribute('aria-label', SFX.muted ? 'Sound off' : 'Sound on'); };
 $('pmute').onclick = () => { SFX.toggle(); syncMute(); }; syncMute();
 
@@ -1987,7 +2099,7 @@ $('pasteBtn').onclick = async () => {
     if (files.length) addFiles(files, true); else setStatus('No picture on the clipboard. Right-click an image, choose “Copy image”, then try again.');
   } catch (err) { setStatus('Press Ctrl + V on this page to paste your copied picture.'); }
 };
-$('playBtn').onclick = () => startPlay(rounds.map(r => ({ url: r.url, blob: r.blob, answer: r.answer, bonus: !!r.bonus })), gridVal(), game.colors, game.id, game.style);
+$('playBtn').onclick = () => game.mode === 'gs' ? openGS({ id: game.id, name: $('gname').value.trim() || 'Untitled game', rounds: rounds.map(r => ({ blob: r.blob, answer: r.answer, bonus: !!r.bonus })) }) : startPlay(rounds.map(r => ({ url: r.url, blob: r.blob, answer: r.answer, bonus: !!r.bonus })), gridVal(), game.colors, game.id, game.style);
 $('dlBtn').onclick = async () => { $('dlBtn').disabled = true; await download($('gname').value, rounds, gridVal(), game.colors, setStatus); $('dlBtn').disabled = false; };
 $('tabNew').onclick = () => openEditor(null);
 $('tabGal').onclick = async () => {
@@ -2001,7 +2113,7 @@ $('pimg').addEventListener('load', fitPic);
 // The host's browser is the game server. Friends connect straight to it (WebRTC through PeerJS's free broker),
 // so there is nothing to pay for and no server to run. Add ?mocknet to the URL to test with several tabs offline.
 const NET_PFX = 'guessanime-v1-';
-const NET = { mode: 'local', peer: null, code: '', list: [], conns: new Map(), imgs: {}, feed: [], last: {}, started: false, buzz: [] };
+const NET = { game: 'hidden', mode: 'local', peer: null, code: '', list: [], conns: new Map(), imgs: {}, feed: [], last: {}, started: false, buzz: [] };
 const loadPeer = () => new Promise((res, rej) => {
   if (window.Peer) return res(window.Peer);
   if (/mocknet/.test(location.search)) { installMockPeer(); return res(window.Peer); }
@@ -2046,15 +2158,16 @@ function isRight(guess, answer) {
 }
 
 // --- host: open the room from the setup screen ---
+const roomStat = t => { $('rstat').textContent = t; $('gsStat').textContent = t; };
 async function netOpenRoom() {
   if (NET.peer) return;
-  $('rstat').textContent = 'Opening the room…'; NET.code = newCode(); $('rcode').textContent = NET.code;
-  let Peer; try { Peer = await loadPeer(); } catch (e) { $('rstat').textContent = 'Could not load the online part. Check your internet connection, then try again.'; return; }
+  roomStat('Opening the room…'); NET.code = newCode(); $('rcode').textContent = $('gsCode').textContent = NET.code;
+  let Peer; try { Peer = await loadPeer(); } catch (e) { roomStat('Could not load the online part. Check your internet connection, then try again.'); return; }
   const peer = new Peer(NET_PFX + NET.code); NET.peer = peer;
-  peer.on('open', () => { $('rstat').textContent = 'Room is open. Waiting for friends…'; });
+  peer.on('open', () => { roomStat('Room is open. Waiting for friends…'); });
   peer.on('error', e => {
     if (e && e.type === 'unavailable-id') { peer.destroy(); NET.peer = null; netOpenRoom(); return; } // code taken: pick another
-    $('rstat').textContent = 'Connection problem: ' + ((e && e.type) || 'unknown') + '. Close and open the room again if friends cannot join.';
+    roomStat('Connection problem: ' + ((e && e.type) || 'unknown') + '. Close and open the room again if friends cannot join.');
   });
   peer.on('connection', conn => {
     conn.on('data', raw => { let d; try { d = JSON.parse(raw); } catch (e) { return; } hostRecv(conn, d); });
@@ -2065,17 +2178,18 @@ function netCloseRoom() { if (NET.peer) { try { NET.peer.destroy(); } catch (e) 
 // the three bet sizes offered during a wager (same numbers the host's buttons show)
 function betOpts() { const p = cp(); if (!p) return []; const c = betCap(p);
   return [['Small', Math.max(1, Math.floor(c * .25))], ['Half', Math.max(1, Math.floor(c * .5))], ['Max!', c]].map(([label, amt]) => ({ label, amt, win: Math.round(amt * (P.wagerMult || multNow())) * bonusX(), lose: wagerLoss(p, amt) })); }
-const renderScoresSafe = () => { if ($('play').classList.contains('on') && P.players.length && NET.started) renderScores(); };
+const renderScoresSafe = () => { if (NET.game === 'gs') { if (NET.started) gsRender(); return; } if ($('play').classList.contains('on') && P.players.length && NET.started) renderScores(); };
 function hostRecv(conn, d) {
   if (d.t === 'hello') {
     const name = String(d.name || '').trim().slice(0, 20) || 'Player', av = AVATARS[d.av] ? d.av : AV_KEYS[0];
     let p = NET.list.find(x => x.name.toLowerCase() === name.toLowerCase());
     if (p && p.online && p.conn !== conn) { send(conn, { t: 'deny', why: 'That name is taken in this room. Pick another.' }); return; }
-    if (!p) { p = { name, av, online: true, conn }; NET.list.push(p); if (NET.started) P.players.push({ name, av, score: 0 }); }
-    else { p.online = true; p.conn = conn; p.av = av; const pp = P.players.find(x => x.name === p.name); if (pp) pp.av = av; }
+    if (!p) { p = { name, av, online: true, conn }; NET.list.push(p); if (NET.started) (NET.game === 'gs' ? GS.players : P.players).push({ name, av, score: 0 }); }
+    else { p.online = true; p.conn = conn; p.av = av; const pp = (NET.game === 'gs' ? GS.players : P.players).find(x => x.name === p.name); if (pp) pp.av = av; }
     conn.sentImg = -1; send(conn, { t: 'welcome', name: p.name, code: NET.code }); SFX.pop();
     netLobby(); renderScoresSafe(); netSync(true); return;
   }
+  if (NET.game === 'gs') { gsRecv(conn, d); return; }
   if (d.t === 'act') {
     const who = NET.list.find(x => x.conn === conn); if (!who || !NET.started || busy() || P.revealed) return;
     const i = P.players.findIndex(x => x.name === who.name); if (i < 0) return;
@@ -2109,11 +2223,11 @@ function hostRecv(conn, d) {
 }
 // lobby list on the host's setup screen
 function netLobby() {
-  const L = $('rjoined'); if (!L) return; L.innerHTML = '';
+  const L = $(NET.game === 'gs' ? 'gsJoined' : 'rjoined'); if (!L) return; L.innerHTML = '';
   if (!NET.list.length) { const e = document.createElement('p'); e.className = 'hint'; e.textContent = 'Nobody here yet.'; L.append(e); }
   NET.list.forEach((p, i) => { const r = document.createElement('div'); r.className = 'rj' + (p.online ? '' : ' off');
     const k = document.createElement('span'); k.className = 'k'; kFill(k, p, i); const n = document.createElement('span'); n.textContent = p.name + (p.online ? '' : ' (left)'); r.append(k, n); L.append(r); });
-  $('pstart').disabled = NET.mode === 'online' && !NET.list.some(p => p.online);
+  $('pstart').disabled = NET.mode === 'online' && !NET.list.some(p => p.online); $('gsStart').disabled = !NET.list.some(p => p.online);
   if (NET.mode === 'online') netSync(true);
 }
 // guesses as they come in; click a wrong one to accept it anyway
@@ -2130,13 +2244,14 @@ function netFeed(g) {
 // game state for everyone (debounced). The picture goes once per round, the answer only after the reveal.
 let syncT = 0;
 function netSync(now) { if (!NET.peer || NET.mode !== 'online') return; clearTimeout(syncT); syncT = setTimeout(doSync, now ? 0 : 60); }
-async function roundImg(r) {
+async function roundImg(r, list = P.list) {
   if (NET.imgs[r]) return NET.imgs[r];
-  const R = P.list[r], bm = await createImageBitmap(R.blob), s = Math.min(1, 1280 / bm.width, 1280 / bm.height), c = document.createElement('canvas');
+  const R = list[r], bm = await createImageBitmap(R.blob), s = Math.min(1, 1280 / bm.width, 1280 / bm.height), c = document.createElement('canvas');
   c.width = Math.round(bm.width * s); c.height = Math.round(bm.height * s); c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
   return (NET.imgs[r] = c.toDataURL('image/jpeg', .8));
 }
 async function doSync() {
+  if (NET.game === 'gs') return gsSync();
   const conns = NET.list.filter(p => p.online && p.conn).map(p => p.conn); if (!conns.length) return;
   const players = (NET.started ? P.players : NET.list).map((p, i) => ({ name: p.name, av: p.av, score: p.score || 0, on: NET.started ? !!(NET.list.find(x => x.name === p.name) || {}).online : p.online }));
   if (!NET.started) { conns.forEach(c => send(c, { t: 'state', phase: 'lobby', players })); return; }
@@ -2236,7 +2351,7 @@ function jRender() {
   jChips($('jscores'), st.players);
   const W = $('jwait'), wt = $('jwaitt');
   if (st.phase === 'lobby' || st.phase === 'end') $('jact').innerHTML = '';
-  if (st.phase === 'lobby') { W.classList.add('on'); $('jwaith').textContent = "YOU'RE IN!"; wt.textContent = 'Waiting for the host to start…'; $('jrank').innerHTML = ''; $('jform').hidden = true; $('jinfo').textContent = ''; return; }
+  if (st.phase === 'lobby') { W.classList.add('on'); $('jwaith').textContent = st.mode === 'gs' ? "YOU'RE IN! · GUESS SOMETHING" : "YOU'RE IN!"; wt.textContent = 'Waiting for the host to start…'; $('jrank').innerHTML = ''; $('jform').hidden = true; $('jinfo').textContent = ''; return; }
   if (st.phase === 'end') {
     W.classList.add('on'); $('jwaith').textContent = "THAT'S A WRAP!"; wt.textContent = ''; $('jform').hidden = true; $('jans').classList.remove('on');
     const R = $('jrank'); R.innerHTML = ''; st.players.slice().sort((a, b) => b.score - a.score).forEach((p, k) => { const li = document.createElement('li'); const m = document.createElement('span'); m.className = 'm';
@@ -2244,6 +2359,7 @@ function jRender() {
       const s = document.createElement('span'); s.className = 'p'; s.textContent = p.score + ' pts'; li.append(m, n, s); R.append(li); });
     return;
   }
+  if (st.mode === 'gs') { W.classList.remove('on'); $('jrank').innerHTML = ''; jGS(st); return; }
   W.classList.remove('on'); $('jform').hidden = true; $('jrank').innerHTML = ''; jActions(st);
   setIc($('jinfo'), `Round ${st.round + 1} of ${st.total} · worth ${st.worth}` + (st.bonus ? '   {star} Bonus ×2' : ''));
   const im = $('jimg');
@@ -2271,7 +2387,7 @@ function jRender() {
     $('jwho').innerHTML = st.who ? (AVATARS[st.who.av] ? `<span class="wav" style="background:${AV_BG[st.who.av]}">${avSvg(st.who.av)}</span>` : '') + `<span>${escT(st.who.name)}</span><b>+${st.who.pts}</b>` : 'Nobody got it';
   } else A.classList.remove('on');
   const done = st.revealed || !!st.who; $('jguess').disabled = $('jsend').disabled = done;
-  $('jguess').placeholder = done ? 'Wait for the next round…' : 'Type the anime name…';
+  $('jguess').placeholder = 'Type your answer…';
 }
 function jAct(a, extra) { if (!J.conn) return; send(J.conn, Object.assign({ t: 'act', a }, extra || {})); SFX.pop(); }
 // what this player can do right now
@@ -2312,7 +2428,7 @@ function jFit() { // size the picture to its own shape and as big as the screen 
   const aw = $('jgame').clientWidth || innerWidth - 24, ah = Math.max(220, innerHeight - (innerWidth < 700 ? 250 : 270));
   const w = Math.min(aw, ah * ar); st.style.width = Math.round(w) + 'px'; st.style.height = Math.round(w / ar) + 'px';
   [im, $('jgrid')].forEach(el => { el.style.inset = '0'; el.style.left = el.style.top = '0'; el.style.width = el.style.height = '100%'; }); }
-$('jform').onsubmit = e => { e.preventDefault(); const v = $('jguess').value.trim(); if (!v || !J.conn) return; send(J.conn, { t: 'guess', text: v });
+$('jform').onsubmit = e => { e.preventDefault(); const v = $('jguess').value.trim(); if (!v || !J.conn) return; send(J.conn, { t: 'guess', text: v }); $('jguess').value = '';
   $('jsend').disabled = true; setTimeout(() => { if (J.st && !J.st.revealed && !J.st.who) $('jsend').disabled = false; }, 1200); };
 $('jlogin').onsubmit = doJoin; $('jexit').onclick = leaveJoin; $('jretry').onclick = () => { $('jretry').hidden = true; doJoin(); };
 $('jcode').oninput = () => { $('jcode').value = $('jcode').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5); };
@@ -2321,8 +2437,206 @@ $('jmute').onclick = () => { SFX.toggle(); setIc($('jmute'), SFX.muted ? '{mute}
 addEventListener('resize', () => { if (!$('jv').hidden) jFit(); });
 if (/^#join=/.test(location.hash)) setTimeout(() => openJoin(location.hash.slice(6)), 0);
 
+// ==================== MODE: GUESS SOMETHING (online buzz-and-type) ====================
+// The full picture shows. Everyone races to buzz; the fastest types an answer and the host judges it.
+// A wrong answer locks that player out, a 3-second countdown runs, then the others can buzz again.
+// When everyone still in the game has answered wrong, all buzzers unlock together.
+const GS = { gid: '', name: '', list: [], cur: 0, players: [], phase: 'lobby', answerer: -1, text: '', locked: new Set(), award: [], pts: 10, cd: 0 };
+const GSConfetti = mkConfetti($('gsfx'));
+const gsOnline = () => GS.players.map((p, i) => i).filter(i => (NET.list.find(x => x.name === GS.players[i].name) || {}).online);
+const gsWorth = () => GS.pts * (GS.list[GS.cur] && GS.list[GS.cur].bonus ? 2 : 1);
+async function openGS(pre) {
+  $('gs').hidden = false; document.body.style.overflow = 'hidden'; $('gsLobby').hidden = false; $('gsPlay').hidden = true; $('gsRoomBox').hidden = true; $('gsPick').hidden = false;
+  setIc($('gsMute'), SFX.muted ? '{mute}' : '{sound}'); $('gsInfo').textContent = ''; $('gsRoom').textContent = '';
+  if (pre && pre.rounds && pre.rounds.length) { gsPick(pre); return; }
+  let games = []; try { games = await allGames(); } catch (e) {}
+  games.sort((a, b) => b.updated - a.updated);
+  const L = $('gsGames'); L.innerHTML = '';
+  games = games.filter(g => modeOf(g) === 'gs');
+  if (!games.length) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'No Guess something games yet. Make one first, then open a room.'; L.append(p); }
+  games.forEach(g => { const b = document.createElement('button'); b.className = 'gsg';
+    const pic = g.cover || (g.rounds[0] && g.rounds[0].blob), im = document.createElement('img'); im.alt = ''; if (pic) setImg(im, URL.createObjectURL(pic), pic);
+    const t = document.createElement('span'); t.innerHTML = `<b>${escT(g.name)}</b><small>${g.rounds.length} pictures</small>`; b.append(im, t);
+    b.onclick = () => gsPick(g); L.append(b); });
+}
+function gsPick(g) {
+  GS.gid = g.id; GS.name = g.name; GS.list = g.rounds.map(r => ({ url: URL.createObjectURL(r.blob), blob: r.blob, answer: r.answer, bonus: !!r.bonus }));
+  $('gsPick').hidden = true; $('gsRoomBox').hidden = false; $('gsTitle').textContent = g.name;
+  NET.game = 'gs'; NET.mode = 'online'; NET.started = false; NET.imgs = {}; netOpenRoom(); netLobby();
+}
+function gsExit() {
+  netCloseRoom(); NET.game = 'hidden'; NET.mode = 'local'; clearTimeout(GS.cd); Big.clear(); $('bigmsg').className = '';
+  GS.list.forEach(r => URL.revokeObjectURL(r.url)); GS.list = []; GS.phase = 'lobby';
+  $('gs').hidden = true; document.body.style.overflow = '';
+  if (!$('gallery').hidden) renderGallery();
+}
+function gsStart() {
+  GS.players = NET.list.filter(p => p.online).map(p => ({ name: p.name, av: p.av, score: 0 }));
+  if (!GS.players.length) return;
+  GS.pts = +$('gsPts').value || 10; GS.cur = 0; GS.award = []; NET.started = true; NET.imgs = {};
+  $('gsLobby').hidden = true; $('gsPlay').hidden = false; $('gsRoom').textContent = 'Room ' + NET.code; SFX.start(); gsRound();
+}
+function gsRound() {
+  clearTimeout(GS.cd); GS.phase = 'buzz'; GS.answerer = -1; GS.text = ''; GS.locked = new Set();
+  const R = GS.list[GS.cur]; $('gsAns').classList.remove('on'); const im = $('gsImg'); im.onload = gsFit; setImg(im, R.url, R.blob);
+  if (R.bonus) { Big.banner('{star} BONUS ROUND {star}', 'Double points!', 'gold', 1400); SFX.bonus(); }
+  gsRender(); netSync(true);
+}
+function gsFit() { const im = $('gsImg'), st = $('gsStage'), ar = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 16 / 9;
+  const aw = Math.min(innerWidth - 32, 1200), ah = Math.max(220, innerHeight - 330), w = Math.min(aw, ah * ar);
+  st.style.width = Math.round(w) + 'px'; st.style.height = Math.round(w / ar) + 'px'; }
+// a player pressed buzz or sent an answer
+function gsRecv(conn, d) {
+  const who = NET.list.find(x => x.conn === conn); if (!who || !NET.started) return;
+  const i = GS.players.findIndex(x => x.name === who.name); if (i < 0) return;
+  if (d.t === 'act' && d.a === 'buzz' && GS.phase === 'buzz' && !GS.locked.has(i)) {
+    GS.phase = 'answering'; GS.answerer = i; GS.text = '';
+    SFX.bonus(); Big.banner('{bolt} ' + GS.players[i].name, 'buzzed first! Type your answer…', 'stake', 1300);
+    gsRender(); netSync(true); return;
+  }
+  if (d.t === 'guess' && GS.phase === 'answering' && GS.answerer === i) {
+    GS.text = String(d.text || '').trim().slice(0, 80); if (!GS.text) return;
+    GS.phase = 'judging'; SFX.pop(); gsRender(); netSync(true);
+  }
+}
+function gsJudge(ok) {
+  if (!(GS.phase === 'judging' || GS.phase === 'answering') || GS.answerer < 0) return;
+  const i = GS.answerer, p = GS.players[i];
+  if (ok) {
+    const pts = gsWorth(); p.score += pts; GS.award[GS.cur] = { player: i, pts }; GS.phase = 'revealed';
+    SFX.correct(); flash(); const cols = [AV_BG[p.av] || '#E63E6D', '#FFFFFF', '#FFD166'];
+    GSConfetti.burst(120, cols, .5, .3); fxOut('conf.burst', [120, cols, .5, .3]);
+    Big.banner('{check} ' + p.name, `+${pts} points!`, 'gold', 1500); gsReveal(); return;
+  }
+  // wrong: lock this player out, unlock everyone once all players still here have missed, then count down
+  GS.locked.add(i); SFX.buzz(); screenFx('shake', 400); Big.banner('{close} WRONG', `${p.name} is out this round`, 'red', 1100);
+  const left = gsOnline().filter(k => !GS.locked.has(k));
+  if (!left.length) GS.locked = new Set();
+  GS.answerer = -1; GS.text = ''; GS.phase = 'count'; gsRender(); netSync(true);
+  let n = 3; const tick = () => {
+    if (GS.phase !== 'count') return;
+    if (n > 0) { Big.banner(String(n), left.length ? 'Get ready to buzz!' : 'Everyone missed: all buzzers are back!', 'stake', 850); SFX.tick(); n--; GS.cd = setTimeout(tick, 1000); }
+    else { GS.phase = 'buzz'; Big.banner('GO!', '', 'fire', 700); SFX.start(); gsRender(); netSync(true); }
+  };
+  GS.cd = setTimeout(tick, 1200);
+}
+function gsReveal() {
+  clearTimeout(GS.cd); if (GS.phase !== 'revealed') { GS.phase = 'revealed'; SFX.reveal(); }
+  const R = GS.list[GS.cur], aw = GS.award[GS.cur], wp = aw && GS.players[aw.player];
+  setImg($('gsAnsImg'), R.url, R.blob); setIc($('gsAnsL'), `Round ${GS.cur + 1}${R.bonus ? ' · {star} Bonus' : ''}`); $('gsAnsT').textContent = R.answer || '?';
+  $('gsWho').innerHTML = wp ? (AVATARS[wp.av] ? `<span class="wav" style="background:${AV_BG[wp.av]}">${avSvg(wp.av)}</span>` : '') + `<span>${escT(wp.name)}</span><b>+${aw.pts}</b>` : 'Nobody got it';
+  $('gsAns').classList.add('on'); gsRender(); netSync(true);
+}
+async function gsNext() {
+  if (GS.phase !== 'revealed') return;
+  if (GS.cur < GS.list.length - 1) { GS.cur++; SFX.whoosh(); gsRound(); return; }
+  GS.phase = 'end'; gsRender(); netSync(true); SFX.fanfare();
+  const top = GS.players.slice().sort((a, b) => b.score - a.score)[0];
+  if (top) Big.banner('{trophy} ' + top.name, `wins with ${top.score} points!`, 'hs', 2600), Big.fireworks(2600);
+  try { await addRecord({ gameId: GS.gid, date: Date.now(), style: 'gs', players: GS.players.map(p => ({ name: p.name, score: p.score })) }); } catch (e) {}
+}
+function gsRender() {
+  const R = GS.list[GS.cur]; if (!R) return;
+  setIc($('gsInfo'), GS.phase === 'end' ? 'Final scores' : `Picture ${GS.cur + 1} of ${GS.list.length} · worth ${gsWorth()}` + (R.bonus ? '  {star} Bonus' : ''));
+  const S = $('gsScores'); S.innerHTML = '';
+  GS.players.forEach((p, i) => { const c = document.createElement('button'); c.className = 'chip' + (GS.answerer === i ? ' turn' : '') + (GS.locked.has(i) ? ' out' : '') + (GS.award[GS.cur] && GS.award[GS.cur].player === i ? ' won' : '');
+    const k = document.createElement('span'); k.className = 'k'; kFill(k, p, i); const n = document.createElement('span'); n.textContent = p.name;
+    const s = document.createElement('span'); s.className = 's'; s.textContent = p.score; c.append(k, n, s);
+    if (GS.locked.has(i)) { const o = document.createElement('span'); o.className = 'ord'; o.textContent = 'out'; c.append(o); }
+    c.title = 'Click to give this player the points'; c.onclick = () => { if (GS.phase === 'buzz' || GS.phase === 'count') { GS.answerer = i; GS.phase = 'judging'; GS.text = '(said out loud)'; gsRender(); netSync(true); } };
+    S.append(c); });
+  const P2 = $('gsPanel'); P2.innerHTML = '';
+  const msg = t => { const m = document.createElement('p'); m.className = 'gsmsg'; setIc(m, t); P2.append(m); return m; };
+  const btn = (t, cls, fn, sub) => { const b = document.createElement('button'); b.className = cls || ''; setIc(b, t); if (sub) { const s2 = document.createElement('small'); s2.textContent = sub; b.append(s2); } b.onclick = fn; P2.append(b); return b; };
+  const ans = GS.answerer >= 0 ? GS.players[GS.answerer] : null;
+  if (GS.phase === 'buzz') { msg(GS.locked.size ? `{bolt} Buzzers open · ${GS.locked.size} out this round` : '{bolt} Buzzers are open. Waiting for someone to buzz…'); btn('Reveal answer', '', gsReveal); }
+  else if (GS.phase === 'count') msg('Get ready… buzzers open in a moment');
+  else if (GS.phase === 'answering') { msg(`{bolt} ${ans.name} buzzed! Waiting for their answer…`); btn('{close}Wrong / too slow', 'no', () => gsJudge(false), '(X)'); }
+  else if (GS.phase === 'judging') {
+    const m = msg(`${ans.name} answered:`); m.classList.add('who');
+    const a = document.createElement('div'); a.className = 'gsguess'; a.textContent = GS.text; P2.append(a);
+    if (GS.text && GS.text !== '(said out loud)') { const h = document.createElement('p'); h.className = 'gshint'; h.textContent = `Answer: ${R.answer || '?'}` + (isRight(GS.text, R.answer) ? '  (looks right)' : ''); P2.append(h); }
+    btn('{check}Correct', 'ok', () => gsJudge(true), '(C)'); btn('{close}Wrong', 'no', () => gsJudge(false), '(X)');
+  } else if (GS.phase === 'revealed') btn(GS.cur < GS.list.length - 1 ? 'Next picture {next}' : 'Finish {next}', 'primary', gsNext, '(→)');
+  else if (GS.phase === 'end') {
+    $('gsAns').classList.remove('on');
+    const R2 = document.createElement('ol'); R2.className = 'rank'; GS.players.slice().sort((a, b) => b.score - a.score).forEach((p, k) => { const li = document.createElement('li');
+      const m = document.createElement('span'); m.className = 'm'; if (k < 3) m.innerHTML = icon('medal', ['gold', 'silver', 'bronze'][k]); else m.textContent = k + 1;
+      const dt = document.createElement('span'); dt.className = 'dot avd'; dt.style.background = AV_BG[p.av]; dt.innerHTML = avSvg(p.av);
+      const n = document.createElement('span'); n.className = 'n'; n.textContent = p.name; const s = document.createElement('span'); s.className = 'p'; s.textContent = p.score + ' pts'; li.append(m, dt, n, s); R2.append(li); });
+    P2.append(R2); btn('Play again', 'primary', () => { GS.players.forEach(p => p.score = 0); GS.cur = 0; GS.award = []; SFX.start(); gsRound(); }); btn('Exit', '', gsExit);
+  }
+}
+async function gsSync() {
+  const conns = NET.list.filter(p => p.online && p.conn).map(p => p.conn); if (!conns.length) return;
+  if (!NET.started) { const players = NET.list.map(p => ({ name: p.name, av: p.av, score: 0, on: p.online })); conns.forEach(c => send(c, { t: 'state', mode: 'gs', phase: 'lobby', players })); return; }
+  const players = GS.players.map(p => ({ name: p.name, av: p.av, score: p.score, on: !!(NET.list.find(x => x.name === p.name) || {}).online }));
+  const R = GS.list[GS.cur], aw = GS.award[GS.cur];
+  const st = { t: 'state', mode: 'gs', phase: GS.phase === 'end' ? 'end' : 'play', gphase: GS.phase, players, round: GS.cur, total: GS.list.length, bonus: !!(R && R.bonus), worth: gsWorth(),
+    answerer: GS.answerer >= 0 ? GS.players[GS.answerer].name : null, text: GS.phase === 'judging' ? GS.text : '', locked: [...GS.locked].map(k => GS.players[k].name),
+    revealed: GS.phase === 'revealed', answer: GS.phase === 'revealed' && R ? (R.answer || '?') : null, who: aw && GS.players[aw.player] ? { name: GS.players[aw.player].name, av: GS.players[aw.player].av, pts: aw.pts } : null };
+  if (GS.phase !== 'end' && R) { const img = await roundImg(GS.cur, GS.list); conns.forEach(c => { if (c.sentImg !== 'gs' + GS.cur) { send(c, { t: 'img', round: GS.cur, data: img }); c.sentImg = 'gs' + GS.cur; } }); }
+  conns.forEach(c => send(c, st));
+}
+// player screen for this mode
+function jGS(st) {
+  setIc($('jinfo'), `Picture ${st.round + 1} of ${st.total} · worth ${st.worth}` + (st.bonus ? '   {star} Bonus ×2' : ''));
+  const im = $('jimg'); $('jgrid').innerHTML = ''; $('jspot').hidden = true; im.style.filter = ''; im.style.transform = '';
+  if (J.round !== st.round) { J.round = st.round; im.removeAttribute('src'); $('jguess').value = ''; }
+  if (J.imgs[st.round] && im.getAttribute('src') !== J.imgs[st.round]) { im.onload = jFit; im.src = J.imgs[st.round]; }
+  const A = $('jans');
+  if (st.revealed) {
+    if (!A.classList.contains('on')) { if (J.imgs[st.round]) $('jansimg').src = J.imgs[st.round]; A.classList.add('on'); }
+    $('jansl').textContent = `Picture ${st.round + 1}`; $('janst').textContent = st.answer || '?';
+    $('jwho').innerHTML = st.who ? (AVATARS[st.who.av] ? `<span class="wav" style="background:${AV_BG[st.who.av]}">${avSvg(st.who.av)}</span>` : '') + `<span>${escT(st.who.name)}</span><b>+${st.who.pts}</b>` : 'Nobody got it';
+  } else A.classList.remove('on');
+  const B = $('jact'); B.innerHTML = ''; const F = $('jform'); F.hidden = true; $('jguess').placeholder = 'Type your answer…';
+  const msg = (t, cls) => { const p = document.createElement('p'); p.className = 'jmsg' + (cls ? ' ' + cls : ''); setIc(p, t); B.append(p); };
+  const me = J.name, out = (st.locked || []).includes(me), g = st.gphase;
+  if (g === 'buzz') { if (out) msg("You're out this round. Wait for the others…"); else { const b = document.createElement('button'); b.className = 'primary jbuzz'; setIc(b, '{bolt} BUZZ!'); b.onclick = () => { b.disabled = true; jAct('buzz'); }; B.append(b); } }
+  else if (g === 'count') msg(out ? "You're out this round…" : 'Get ready to buzz…', 'hot');
+  else if (g === 'answering') { if (st.answerer === me) { msg('{bolt} You buzzed first! Type your answer:', 'hot'); F.hidden = false; $('jsend').disabled = false; setTimeout(() => $('jguess').focus(), 30); } else msg(`{bolt} ${st.answerer} is typing an answer…`); }
+  else if (g === 'judging') msg(`${st.answerer} answered “${st.text}”. The host is checking…`, 'hot');
+  else msg('Get ready for the next picture…');
+}
+// home card + host screen wiring
+$('modeGS').onclick = async () => { MODE = 'gs'; await renderGallery(); show('gal'); }; $('gsExit').onclick = gsExit; $('gsStart').onclick = gsStart;
+$('gsCopy').onclick = async () => { try { await navigator.clipboard.writeText(joinLink()); $('gsStat').textContent = 'Link copied. Send it to your friends.'; } catch (e) { $('gsStat').textContent = 'Copy is blocked here. The code is ' + NET.code + '.'; } };
+$('gsMute').onclick = () => { SFX.toggle(); setIc($('gsMute'), SFX.muted ? '{mute}' : '{sound}'); };
+addEventListener('resize', () => { if (!$('gs').hidden) gsFit(); });
+document.addEventListener('keydown', e => {
+  if ($('gs').hidden || $('gsPlay').hidden || /INPUT|SELECT/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (k === 'c' && GS.phase === 'judging') gsJudge(true);
+  else if (k === 'x') gsJudge(false);
+  else if (e.key === 'ArrowRight') gsNext();
+});
+
 game = newGame();
-renderGallery().then(() => show('gal'));
+// home: the Hidden picture card shows your newest game behind a few closed tiles
+async function renderHome() {
+  let games = []; try { games = await allGames(); } catch (e) {}
+  games.sort((a, b) => b.updated - a.updated);
+  const gsg = games.find(x => modeOf(x) === 'gs'), G2 = document.querySelector('.gscover'); G2.querySelectorAll('img').forEach(x => x.remove());
+  const gp = gsg && (gsg.cover || (gsg.rounds[0] && gsg.rounds[0].blob)); if (gp) { const im = document.createElement('img'); im.alt = ''; setImg(im, URL.createObjectURL(gp), gp); G2.prepend(im); }
+  const gsn = games.filter(x => modeOf(x) === 'gs').length; $('mcount2').textContent = gsn ? `${gsn} game${gsn > 1 ? 's' : ''} saved` : 'No games yet: make your first one';
+  games = games.filter(x => modeOf(x) === 'hidden');
+  const C = $('mcover'); C.innerHTML = ''; const g = games[0], cols = g ? g.colors : THEMES.Party;
+  const pic = g && (g.cover || (g.rounds[0] && g.rounds[0].blob));
+  if (pic) { const im = document.createElement('img'); im.alt = ''; setImg(im, URL.createObjectURL(pic), pic); C.append(im); }
+  const G = document.createElement('span'); G.className = 'mgrid';
+  for (let k = 0; k < 24; k++) { const t = document.createElement('i'); t.textContent = k + 1; paint(t, Math.floor(k / 6) + k % 6, cols); if ([7, 8, 13, 14, 15, 20].includes(k)) t.className = 'o'; G.append(t); }
+  C.append(G);
+  $('mcount').textContent = games.length ? `${games.length} game${games.length > 1 ? 's' : ''} saved` : 'No games yet: make your first one';
+  paintLogo(cols);
+}
+$('modeHidden').onclick = async () => { MODE = 'hidden'; await renderGallery(); show('gal'); };
+$('toHome').onclick = async () => {
+  if (dirty && rounds.length && !$('editor').hidden && !$('status').dataset.warned) { $('status').dataset.warned = 1; setStatus('You have unsaved changes. Press “Save”, or click “All modes” again to leave without saving.'); return; }
+  delete $('status').dataset.warned; await renderHome(); show('home');
+};
+$('homeJoin').onclick = () => openJoin('');
+renderHome().then(() => show('home'));
 }
 </script>
 </body>
