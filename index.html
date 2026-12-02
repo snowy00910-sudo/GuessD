@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guess the Anime Maker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: party-game host, loud and friendly
    IDEA: the game board itself — colored numbered tiles over a hidden scene
@@ -510,7 +510,7 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
 .homejoin{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:26px;color:var(--mut);font-size:14px}
 .crumb{display:flex;align-items:center;gap:8px;margin:22px 0 0;color:var(--mut);font-size:14px}.crumb b{color:var(--ink);font-weight:600}.crumb .ic{transform:scaleX(-1)}
 .crumb+.tabs{margin-top:8px}
-#gs.shake{animation:bigshake .5s}
+#gs.shake,#uc.shake,#in.shake{animation:bigshake .5s}
 #gs.redflash::after{content:"";position:fixed;inset:0;background:rgba(255,0,0,.35);pointer-events:none;z-index:29;animation:fadeout .7s forwards}
 #gs.goldflash::after{content:"";position:fixed;inset:0;background:rgba(255,215,80,.35);pointer-events:none;z-index:29;animation:fadeout .8s forwards}
 /* ---------- answer reveal: a quiet gold lower-third that leaves the picture visible ---------- */
@@ -562,6 +562,97 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
 #editor.gsmode .tileonly,#editor.gsmode #dlBtn{display:none}
 .gscover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}.gscover .gsq,.gscover .gstag{position:relative;z-index:1}.gscover .gstag{position:absolute}
 .jstage.veil>img{visibility:hidden}.jstage.veil::before{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(60px,18cqh,160px)/1 "Archivo Black",sans-serif;color:rgba(255,255,255,.18);background:radial-gradient(circle,#221d48,#0d0b1e 75%);z-index:1}
+
+/* ===== Undercover ===== */
+.uccover{background:radial-gradient(circle at 70% 20%,#9d4edd,#2b2560 55%,#13102a);display:grid;place-items:center}
+.ucards{display:flex;gap:10px;transform:rotate(-6deg)}
+.ucards i{width:clamp(46px,7vw,64px);aspect-ratio:3/4;border-radius:10px;background:#f4f2ff;color:#2b2560;display:grid;place-items:center;font:400 clamp(22px,3.4vw,32px)/1 "Archivo Black",sans-serif;font-style:normal;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.ucards i.odd{background:#e63e6d;color:#fff;transform:translateY(-10px) rotate(8deg)}
+.ucmask{position:absolute;left:14px;bottom:12px;width:30px;height:30px;color:#fff;opacity:.85}
+.uclobby{gap:10px}.ucmix{margin:0;color:#ffd166;font-weight:700}
+.ucset{justify-content:center;gap:10px 16px}.ucset select{min-width:0}
+.ucwords{width:100%;text-align:left;background:#141130;border-radius:14px;padding:10px 14px}
+.ucwords summary{cursor:pointer;font-weight:700;color:var(--mut)}.ucwords .hint{margin:8px 0}
+.ucadd{display:flex;gap:8px;flex-wrap:wrap}.ucadd input{flex:1 1 140px;min-width:0}
+.uclist{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;max-height:220px;overflow:auto}
+.ucw{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#1b1736;border-radius:10px;padding:6px 6px 6px 12px;font-family:Inter,"Noto Sans Thai",sans-serif;min-height:40px}
+.ucw small{color:var(--mut);font-size:11px;padding-right:6px}.ucw .icon{min-height:30px;width:30px;padding:0}
+.ucplay{gap:12px;padding-top:2vh}
+.ucphase{margin:0;text-align:center;font:400 clamp(26px,4.4vw,48px)/1.1 "Archivo Black","Noto Sans Thai",sans-serif}
+.ucsub{margin:0;text-align:center;color:var(--mut);max-width:640px}
+.ucseats{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;width:min(100%,920px);margin:6px 0}
+.seat{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;padding:14px 8px 12px;background:#1b1736;border:2px solid transparent;border-radius:18px;text-align:center;min-height:0;color:inherit;font:inherit;transition:transform .15s,border-color .15s}
+.seat .k{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;font:400 20px "Archivo Black",sans-serif}.seat .k .kn{display:none}
+.seat .sn{font-weight:700;overflow-wrap:anywhere;line-height:1.2}
+.seat .tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:#2a2550;color:var(--mut)}.seat .tag .ic{width:12px;height:12px;margin:0}
+.tag.civ{background:rgba(58,134,255,.22);color:#a9c8ff}.tag.uc{background:rgba(230,62,109,.25);color:#ffa3bb}.tag.mw{background:#f4f2ff;color:#2b2560}
+.seat .num{position:absolute;top:8px;left:10px;color:var(--mut);font:400 13px "Archivo Black",sans-serif}
+.seat .vc{position:absolute;top:-9px;right:-9px;min-width:30px;height:30px;padding:0 6px;border-radius:99px;background:#e63e6d;color:#fff;display:grid;place-items:center;font:400 15px "Archivo Black",sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.35);animation:pop .3s}
+.seat.spk{border-color:#ffd166;box-shadow:0 0 0 5px rgba(255,209,102,.18);transform:translateY(-3px)}.seat.spk .tag{background:#ffd166;color:#2b2000}
+.seat.cand{border-color:#e63e6d}.seat.out{opacity:.5}.seat.out .k{filter:grayscale(1)}.seat.off .sn::after{content:" (offline)";font-weight:500;color:var(--mut)}
+.seat.won{border-color:#9be7a4;background:#1d3328}
+button.seat:not(:disabled){cursor:pointer}button.seat:not(:disabled):hover{border-color:#e63e6d;background:#241f45}button.seat:disabled{opacity:.45}
+button.seat.picked{border-color:#e63e6d;background:#3a1830;box-shadow:0 0 0 4px rgba(230,62,109,.25)}
+.ucpeek{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.ucwb{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-family:"Noto Sans Thai",Inter,sans-serif}.ucwb[hidden]{display:none}.ucwb>span{display:flex;align-items:center;gap:8px}.ucwb b{font-size:20px}
+.ucwb .tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px}
+#jstage[hidden],#juc[hidden]{display:none!important}
+.juc{display:grid;gap:10px;justify-items:center;width:min(100%,640px)}
+.uccard{width:100%;display:grid;gap:6px;justify-items:center;padding:22px 16px 18px;border-radius:22px;border:1px solid #4a4380;background:linear-gradient(160deg,#2b2560,#141130 70%);color:#fff;min-height:0;cursor:pointer;font:inherit}
+.uccard:hover{background:linear-gradient(160deg,#2b2560,#141130 70%)}
+.uccard small{color:var(--mut);font-size:13px;font-weight:600}
+.uccard .w{font:700 clamp(36px,11vw,68px)/1.15 "Noto Sans Thai","Archivo Black",sans-serif;overflow-wrap:anywhere;transition:filter .2s}
+.uccard.hid .w{filter:blur(16px);user-select:none}
+.uccard.mw{background:linear-gradient(160deg,#ffffff,#d9d4f5);border-color:#fff;color:#2b2560;cursor:default}.uccard.mw small{color:#5a5390}
+.uccard.dead{opacity:.6}
+.jseats{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:0;width:100%}
+.jseats .seat{padding:10px 4px 8px;gap:4px;border-radius:14px}.jseats .seat .k{width:44px;height:44px;border-radius:12px}.jseats .seat .sn{font-size:14px}
+@media(max-width:600px){.ucseats{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.jseats{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== Insider ===== */
+.incover{background:radial-gradient(circle at 25% 25%,#00a6a6,#1c3550 55%,#0d0b1e);display:grid;place-items:center}
+.inchips{display:flex;gap:10px;transform:rotate(-5deg)}
+.inchips i{font:400 clamp(16px,2.6vw,24px)/1 "Archivo Black",sans-serif;font-style:normal;padding:12px 16px;border-radius:14px;box-shadow:0 6px 0 rgba(0,0,0,.3);color:#fff}
+.inchips .y{background:#1f8a4c}.inchips .n{background:#a3263f;transform:translateY(-10px)}.inchips .q{background:#f4f2ff;color:#1c3550}
+.inclock{font:400 clamp(44px,8vw,88px)/1 "Archivo Black",sans-serif;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:.02em}
+.inclock.low{color:#ff5c7a;animation:pulse 1s infinite}.inclock[hidden],.inans[hidden],.jinbar[hidden]{display:none}
+@keyframes pulse{50%{opacity:.55}}
+.inans{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center;max-width:720px}
+.inct{color:var(--mut);font-size:13px;margin-right:6px;width:100%;text-align:center}
+.ina{font:700 12px Inter,sans-serif;font-style:normal;padding:4px 9px;border-radius:99px;background:#2a2550;color:#fff}
+.ina.yes{background:#1f8a4c}.ina.no{background:#a3263f}.ina.idk{background:#4a4380}
+.jinbar{display:grid;gap:6px;justify-items:center;width:100%}.jinbar .inclock{font-size:clamp(40px,12vw,64px)}
+.uccard.ins{background:linear-gradient(160deg,#a3264f,#3a1830 75%);border-color:#e63e6d}.uccard.ins small{color:#ffc2d1}
+.seat.accused{box-shadow:0 0 0 4px rgba(230,62,109,.45);border-color:#e63e6d}
+#in .gspanel .ok,#jv .jact .ok{background:#1f8a4c}#jv .jact .no{background:#a3263f}
+
+/* word list: a clear tap target that opens into sticker chips */
+.ucwords{padding:0;background:none;border-radius:18px}
+.ucwords>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:#221d45;border:1.5px solid #4a4380;box-shadow:0 4px 0 #120f2a;cursor:pointer;color:var(--fg,#fff);transition:transform .12s,border-color .15s,box-shadow .12s}
+.ucwords>summary::-webkit-details-marker{display:none}
+.ucwords>summary:hover{border-color:#ffd166;transform:translateY(-2px);box-shadow:0 6px 0 #120f2a}
+.ucwords>summary:active{transform:translateY(2px);box-shadow:0 1px 0 #120f2a}
+.ucwords>summary:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+.wdeck{position:relative;width:44px;height:50px;flex:none}
+.wdeck i,.wdeck b{position:absolute;inset:0;border-radius:9px}
+.wdeck i{background:#4a4380}.wdeck i:first-child{transform:rotate(-12deg) translate(-3px,2px)}.wdeck i:nth-child(2){background:#9d4edd;transform:rotate(7deg) translate(3px,1px)}
+.wdeck b{display:grid;place-items:center;background:#ffd166;color:#2b2000;font:400 17px "Archivo Black",sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.wtx{display:grid;gap:2px;flex:1;min-width:0;text-align:left}.wtx b{font:400 17px "Archivo Black",sans-serif}.wtx small{color:var(--mut);font-size:13px;font-weight:500}
+.wtog{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 12px 7px 14px;border-radius:99px;background:#ffd166;color:#2b2000;font-weight:700;font-size:14px}
+.wtog .ic{width:16px;height:16px;margin:0;transition:transform .2s}.wtog .c{display:none}
+.ucwords[open]>summary{border-color:#e63e6d;border-bottom-left-radius:6px;border-bottom-right-radius:6px}
+.ucwords[open] .wtog{background:#2a2550;color:#fff}.ucwords[open] .wtog .o{display:none}.ucwords[open] .wtog .c{display:inline}.ucwords[open] .wtog .ic{transform:rotate(180deg)}
+.ucwords[open]>:not(summary){margin-left:14px;margin-right:14px}
+.ucwords[open]{background:#171334;padding-bottom:14px}
+.ucwords[open]>summary+.hint{margin-top:12px}
+.uclist{display:flex;flex-wrap:wrap;gap:8px;max-height:240px;overflow:auto;padding:4px 2px 6px}
+.ucw{display:inline-flex;min-height:36px;padding:4px 6px 4px 12px;border-radius:12px;background:#2a2550;box-shadow:0 3px 0 rgba(0,0,0,.35);gap:4px}
+.ucw.base{padding-right:12px}
+.ucw:not(.base){background:#3a1830;box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 0 0 1.5px #e63e6d}
+.ucw .icon{min-height:26px;width:26px;border-radius:8px;background:transparent}.ucw .icon:hover{background:#e63e6d}
+@media(prefers-reduced-motion:reduce){.ucwords>summary,.wtog .ic{transition:none}}
+
+.jtop button.danger{background:#a3263f;color:#fff;box-shadow:0 0 0 3px rgba(230,62,109,.35)}
 </style>
 </head>
 <body>
@@ -582,6 +673,14 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
       <button class="mode" id="modeGS" aria-label="Guess something mode, online">
         <span class="mcover gscover"><span class="gsq">?</span><span class="gstag">ONLINE</span></span>
         <span class="mbody"><b>Guess something</b><span>The whole picture shows. Race to buzz, type where it's from, and the host says if you're right.</span><small id="mcount2"></small></span>
+      </button>
+      <button class="mode" id="modeUC" aria-label="Undercover mode, online">
+        <span class="mcover uccover"><span class="ucards"><i>?</i><i>?</i><i class="odd">?</i></span><svg class="ic ucmask" aria-hidden="true"><use href="#i-mask"/></svg><span class="gstag">ONLINE</span></span>
+        <span class="mbody"><b>Undercover</b><span>Everyone gets a secret word on their phone, but one of you has a slightly different one. Describe, discuss, vote them out.</span><small id="mcount3"></small></span>
+      </button>
+      <button class="mode" id="modeIN" aria-label="Insider mode, online">
+        <span class="mcover incover"><span class="inchips"><i class="y">YES</i><i class="n">NO</i><i class="q">?</i></span><svg class="ic ucmask" aria-hidden="true"><use href="#i-eye"/></svg><span class="gstag">ONLINE</span></span>
+        <span class="mbody"><b>Insider</b><span>Ask the Master yes or no questions to find the secret word, then catch the Insider who knew it all along.</span><small id="mcount4"></small></span>
       </button>
     </div>
     <div class="homejoin"><span>Got a room code from a friend?</span><button id="homeJoin" class="alt">Join a game</button></div>
@@ -740,7 +839,7 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
 <div id="gs" class="jv gsv" hidden>
   <div class="jtop"><div class="brand"><b class="gsname">Guess something</b></div><span id="gsInfo" class="jstat"></span><span id="gsRoom" class="jstat"></span><button id="gsMute" class="icon" aria-label="Sound"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg></button><button id="gsExit">Exit</button></div>
   <div id="gsLobby" class="jcard gslobby">
-    <div id="gsPick"><h2>Pick a picture set</h2><p class="hint">Any game from Hidden picture works here. Its answers are what players need to guess.</p><div class="gsgames" id="gsGames"></div></div>
+    <div id="gsPick"><h2>Pick a picture set</h2><p class="hint">Only Guess something sets show here. Make one in Guess something first.</p><div class="gsgames" id="gsGames"></div></div>
     <div id="gsRoomBox" hidden>
       <h2 id="gsTitle"></h2>
       <p class="hint">Friends open the link, or press <b>Join a game</b> on this site and type the code.</p>
@@ -749,6 +848,7 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
       <p class="hint" id="gsStat"></p>
       <div class="rjoined" id="gsJoined"></div>
       <label class="sel" style="justify-content:center">Points per picture <select id="gsPts"><option value="10" selected>10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option></select></label>
+      <p class="ucmix" id="gsMix"></p>
       <button class="primary big" id="gsStart" disabled>Start game</button>
     </div>
   </div>
@@ -760,6 +860,70 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
     </div>
     <div class="gspanel" id="gsPanel" aria-live="polite"></div>
     <div class="scores" id="gsScores"></div>
+  </div>
+</div>
+<div id="uc" class="jv gsv ucv" hidden>
+  <div class="jtop"><div class="brand"><b class="gsname">Undercover</b></div><span id="ucInfo" class="jstat"></span><span id="ucRoom" class="jstat"></span><button id="ucMute" class="icon" aria-label="Sound"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg></button><button id="ucExit">Exit</button></div>
+  <div id="ucLobby" class="jcard gslobby uclobby">
+    <h2>Invite friends</h2>
+    <p class="hint">Everyone gets a secret word on their phone. The Undercover's word is slightly different, and Mr. White gets none. Describe, discuss, then vote someone out.</p>
+    <div class="rcode" id="ucCode">·····</div>
+    <div class="row" style="justify-content:center"><button id="ucCopy"><svg class="ic" aria-hidden="true"><use href="#i-paste"/></svg>Copy invite link</button></div>
+    <p class="hint" id="ucStat"></p>
+    <div class="rjoined" id="ucJoined"></div>
+    <p class="ucmix" id="ucMix"></p>
+    <div class="row ucset">
+      <label class="sel">Undercover <select id="ucU"><option value="auto" selected>Auto</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label class="sel">Mr. White <select id="ucW"><option value="auto" selected>Auto</option><option>0</option><option>1</option><option>2</option></select></label>
+      <label class="sel">Words <select id="ucPair"></select></label>
+    </div>
+    <details class="ucwords"><summary><span class="wdeck" aria-hidden="true"><i></i><i></i><b id="ucWN">10</b></span><span class="wtx"><b>Word pairs</b><small id="ucWS">Tap to see them or add your own</small></span><span class="wtog"><span class="o">Show</span><span class="c">Hide</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></span></summary>
+      <p class="hint">Playing too? Leave Words on Random and don't open this list.</p>
+      <form id="ucAdd" class="ucadd" autocomplete="off"><input type="text" id="ucA" maxlength="40" placeholder="Civilian word" aria-label="Civilian word"><input type="text" id="ucB" maxlength="40" placeholder="Undercover word" aria-label="Undercover word"><button class="primary">Add pair</button></form>
+      <p class="hint" id="ucAddMsg">Two words that are alike but not the same work best, like coffee and tea.</p>
+      <div class="uclist" id="ucList"></div>
+    </details>
+    <button class="primary big" id="ucStart" disabled>Start game</button>
+  </div>
+  <div id="ucPlay" class="gsplay ucplay" hidden>
+    <h2 class="ucphase" id="ucPhase"></h2><p class="ucsub" id="ucSub"></p>
+    <div class="ucseats" id="ucSeats"></div>
+    <div class="gspanel" id="ucPanel" aria-live="polite"></div>
+    <div class="ucpeek"><button id="ucPeek" class="ghost"></button><div id="ucWordsBox" class="ucwb" hidden></div></div>
+    <div class="scores" id="ucScores"></div>
+  </div>
+</div>
+<div id="in" class="jv gsv ucv" hidden>
+  <div class="jtop"><div class="brand"><b class="gsname">Insider</b></div><span id="inInfo" class="jstat"></span><span id="inRoom" class="jstat"></span><button id="inMute" class="icon" aria-label="Sound"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg></button><button id="inExit">Exit</button></div>
+  <div id="inLobby" class="jcard gslobby uclobby">
+    <h2>Invite friends</h2>
+    <p class="hint">The Master knows a secret word and answers only yes, no or I don't know. Find the word before time runs out. One of you, the Insider, knew it all along. Catch them!</p>
+    <div class="rcode" id="inCode">·····</div>
+    <div class="row" style="justify-content:center"><button id="inCopy"><svg class="ic" aria-hidden="true"><use href="#i-paste"/></svg>Copy invite link</button></div>
+    <p class="hint" id="inStat"></p>
+    <div class="rjoined" id="inJoined"></div>
+    <p class="ucmix" id="inMix"></p>
+    <div class="row ucset">
+      <label class="sel">Master <select id="inMaster"><option value="rand" selected>Random player</option><option value="host">Host (me)</option></select></label>
+      <label class="sel">Time <select id="inTime"><option value="5" selected>5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option><option value="25">25 min</option><option value="30">30 min</option></select></label>
+      <label class="sel">Word <select id="inWord"></select></label>
+    </div>
+    <details class="ucwords"><summary><span class="wdeck" aria-hidden="true"><i></i><i></i><b id="inWN">20</b></span><span class="wtx"><b>Word list</b><small id="inWS">Tap to see them or add your own</small></span><span class="wtog"><span class="o">Show</span><span class="c">Hide</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></span></summary>
+      <p class="hint">Only you, the host, can add words. If a player is the Master, leave Word on Random and don't open this list.</p>
+      <form id="inAdd" class="ucadd" autocomplete="off"><input type="text" id="inA" maxlength="40" placeholder="New word" aria-label="New word"><button class="primary">Add word</button></form>
+      <p class="hint" id="inAddMsg">Everyday things work best: objects, animals, places, food.</p>
+      <div class="uclist" id="inList"></div>
+    </details>
+    <button class="primary big" id="inStart" disabled>Start game</button>
+  </div>
+  <div id="inPlay" class="gsplay ucplay" hidden>
+    <h2 class="ucphase" id="inPhase"></h2><p class="ucsub" id="inSub"></p>
+    <div class="inclock" id="inClock" hidden>5:00</div>
+    <div class="inans" id="inAns" hidden></div>
+    <div class="ucseats" id="inSeats"></div>
+    <div class="gspanel" id="inPanel" aria-live="polite"></div>
+    <div class="ucpeek"><button id="inPeek" class="ghost"></button><div id="inWordBox" class="ucwb" hidden></div></div>
+    <div class="scores" id="inScores"></div>
   </div>
 </div>
 <div id="jv" class="jv" hidden>
@@ -782,6 +946,7 @@ body:has(#editor:not([hidden])) .wrap{max-width:1320px}
       <div class="ans" id="jans"><figure class="pframe"><img id="jansimg" alt=""></figure><small id="jansl"></small><div class="big" id="janst"></div><small id="jwho" class="who"></small></div>
       <div class="overlay" id="jwait"><div class="box"><p class="pre" id="jwaith">YOU'RE IN!</p><p class="hint" id="jwaitt"></p><ol class="rank" id="jrank"></ol><button id="jretry" class="primary" hidden>Reconnect</button></div></div>
     </div>
+    <div id="juc" class="juc" hidden><button type="button" class="uccard" id="jucCard"><small id="jucLbl"></small><span class="w" id="jucWord"></span><small id="jucSub"></small></button><div class="jinbar" id="jinBar" hidden><div class="inclock" id="jinClock">5:00</div><div class="inans" id="jinAns"></div></div><p id="jucMsg" class="jmsg" aria-live="polite"></p><div class="ucseats jseats" id="jucSeats"></div></div>
     <div class="jact" id="jact" aria-live="polite"></div>
     <form id="jform" class="jform" autocomplete="off" hidden><input type="text" id="jguess" maxlength="80" placeholder="Type the anime name…" aria-label="Your answer"><button class="primary" id="jsend">Send</button></form>
     <p class="jfb" id="jfb" role="status"></p>
@@ -1009,7 +1174,7 @@ function show(view) {
   $('editor').classList.toggle('gsmode', MODE === 'gs'); $('crumbName').textContent = MODE_NAME[MODE];
   setIc($('playBtn'), MODE === 'gs' ? '{team}Open room' : '{play}Play');
   $('home').hidden = view !== 'home'; $('tabs').hidden = $('crumb').hidden = view === 'home';
-  $('htag').textContent = view === 'home' ? 'Pick a mode to play with friends.' : 'Turn screenshots into a guessing game. Play it here or download it as a PowerPoint.';
+  $('htag').textContent = view === 'home' ? 'Pick a mode to play with friends.' : MODE === 'gs' ? 'Make picture sets, then open a room so friends can buzz in from their phones.' : 'Turn screenshots into a guessing game. Play it here or download it as a PowerPoint.';
   $('gallery').hidden = view !== 'gal'; $('editor').hidden = view !== 'ed';
   $('tabGal').setAttribute('aria-pressed', view === 'gal'); $('tabNew').setAttribute('aria-pressed', view === 'ed' && !game.saved);
   window.scrollTo(0, 0);
@@ -1490,7 +1655,7 @@ const Big = (() => {
     clear() { P_ = []; E_ = []; }
   };
 })();
-const fxRoot = () => ($('jv') && !$('jv').hidden ? $('jv') : $('gs') && !$('gs').hidden ? $('gs') : $('play'));
+const fxRoot = () => ($('jv') && !$('jv').hidden ? $('jv') : $('gs') && !$('gs').hidden ? $('gs') : $('uc') && !$('uc').hidden ? $('uc') : $('in') && !$('in').hidden ? $('in') : $('play'));
 function screenFx(cls, ms = 600) { const p = fxRoot(); p.classList.remove(cls); void p.offsetWidth; p.classList.add(cls); setTimeout(() => p.classList.remove(cls), ms); }
 function rollChip(i, from, to, ms = 1200) {
   const el = $('pscores').children[i] && $('pscores').children[i].querySelector('.s'); if (!el) return;
@@ -1526,7 +1691,7 @@ const mkConfetti = cv => {
 };
 const Confetti = mkConfetti($('fx')), JConfetti = mkConfetti($('jfx'));
 function floatText(el, text, cls) { if (reduced || !el) return; const r = el.getBoundingClientRect(), f = document.createElement('div'); f.className = 'float' + (cls ? ' ' + cls : ''); setIc(f, text); f.style.left = r.left + r.width / 2 - 20 + 'px'; f.style.top = r.top - 10 + 'px'; document.body.append(f); setTimeout(() => f.remove(), 1200); }
-function flash() { if (reduced) return; const r = fxRoot(), st = r === $('jv') ? $('jstage') : r === $('gs') ? $('gsStage') : document.querySelector('#play .stage'); st.classList.remove('flash'); void st.offsetWidth; st.classList.add('flash'); }
+function flash() { if (reduced) return; const r = fxRoot(), st = r === $('jv') ? ($('jstage').hidden ? $('jucCard') : $('jstage')) : r === $('gs') ? $('gsStage') : r === $('uc') ? $('ucSeats') : r === $('in') ? $('inSeats') : document.querySelector('#play .stage'); st.classList.remove('flash'); void st.offsetWidth; st.classList.add('flash'); }
 const syncMute = () => { setIc($('pmute'), SFX.muted ? '{mute}' : '{sound}'); $('pmute').setAttribute('aria-label', SFX.muted ? 'Sound off' : 'Sound on'); };
 $('pmute').onclick = () => { SFX.toggle(); syncMute(); }; syncMute();
 
@@ -2161,10 +2326,10 @@ function isRight(guess, answer) {
 }
 
 // --- host: open the room from the setup screen ---
-const roomStat = t => { $('rstat').textContent = t; $('gsStat').textContent = t; };
+const roomStat = t => { $('rstat').textContent = t; $('gsStat').textContent = t; $('ucStat').textContent = t; $('inStat').textContent = t; };
 async function netOpenRoom() {
   if (NET.peer) return;
-  roomStat('Opening the room…'); NET.code = newCode(); $('rcode').textContent = $('gsCode').textContent = NET.code;
+  roomStat('Opening the room…'); NET.code = newCode(); $('rcode').textContent = $('gsCode').textContent = $('ucCode').textContent = $('inCode').textContent = NET.code;
   let Peer; try { Peer = await loadPeer(); } catch (e) { roomStat('Could not load the online part. Check your internet connection, then try again.'); return; }
   const peer = new Peer(NET_PFX + NET.code); NET.peer = peer;
   peer.on('open', () => { roomStat('Room is open. Waiting for friends…'); });
@@ -2181,18 +2346,21 @@ function netCloseRoom() { if (NET.peer) { try { NET.peer.destroy(); } catch (e) 
 // the three bet sizes offered during a wager (same numbers the host's buttons show)
 function betOpts() { const p = cp(); if (!p) return []; const c = betCap(p);
   return [['Small', Math.max(1, Math.floor(c * .25))], ['Half', Math.max(1, Math.floor(c * .5))], ['Max!', c]].map(([label, amt]) => ({ label, amt, win: Math.round(amt * (P.wagerMult || multNow())) * bonusX(), lose: wagerLoss(p, amt) })); }
-const renderScoresSafe = () => { if (NET.game === 'gs') { if (NET.started) gsRender(); return; } if ($('play').classList.contains('on') && P.players.length && NET.started) renderScores(); };
+const renderScoresSafe = () => { if (NET.game === 'in') { if (!NET.started) { inMix(); return; } inRender(); if (IN.phase === 'vote1' && IN.v1.size && inV1Voters().every(v => IN.v1.has(v))) inCount1(); else if (IN.phase === 'vote2' && IN.v2.size && inV2Voters().every(v => IN.v2.has(v))) inCount2(); return; } if (NET.game === 'uc') { if (!NET.started) { ucMix(); return; } ucRender(); if (UC.phase === 'vote' && UC.votes.size && ucVoters().every(v => UC.votes.has(v))) ucCount(); return; } if (NET.game === 'gs') { if (NET.started) gsRender(); return; } if ($('play').classList.contains('on') && P.players.length && NET.started) renderScores(); };
 function hostRecv(conn, d) {
   if (d.t === 'hello') {
     const name = String(d.name || '').trim().slice(0, 20) || 'Player', av = AVATARS[d.av] ? d.av : AV_KEYS[0];
     let p = NET.list.find(x => x.name.toLowerCase() === name.toLowerCase());
     if (p && p.online && p.conn !== conn) { send(conn, { t: 'deny', why: 'That name is taken in this room. Pick another.' }); return; }
-    if (!p) { p = { name, av, online: true, conn }; NET.list.push(p); if (NET.started) (NET.game === 'gs' ? GS.players : P.players).push({ name, av, score: 0 }); }
-    else { p.online = true; p.conn = conn; p.av = av; const pp = (NET.game === 'gs' ? GS.players : P.players).find(x => x.name === p.name); if (pp) pp.av = av; }
+    if (!(p && p.online) && NET.game === 'in' && NET.list.filter(x => x.online).length >= IN_MAX) { send(conn, { t: 'deny', why: `This room is full (${IN_MAX} players max).` }); return; }
+    if (!p) { p = { name, av, online: true, conn }; NET.list.push(p); if (NET.started && NET.game !== 'uc' && NET.game !== 'in') (NET.game === 'gs' ? GS.players : P.players).push({ name, av, score: 0 }); } // Undercover: late joiners wait for the next game
+    else { p.online = true; p.conn = conn; p.av = av; const pp = (NET.game === 'gs' ? GS.players : NET.game === 'uc' ? UC.players : NET.game === 'in' ? IN.players : P.players).find(x => x.name === p.name); if (pp) pp.av = av; }
     conn.sentImg = -1; send(conn, { t: 'welcome', name: p.name, code: NET.code }); SFX.pop();
     netLobby(); renderScoresSafe(); netSync(true); return;
   }
   if (NET.game === 'gs') { gsRecv(conn, d); return; }
+  if (NET.game === 'uc') { ucRecv(conn, d); return; }
+  if (NET.game === 'in') { inRecv(conn, d); return; }
   if (d.t === 'act') {
     const who = NET.list.find(x => x.conn === conn); if (!who || !NET.started || busy() || P.revealed) return;
     const i = P.players.findIndex(x => x.name === who.name); if (i < 0) return;
@@ -2226,11 +2394,11 @@ function hostRecv(conn, d) {
 }
 // lobby list on the host's setup screen
 function netLobby() {
-  const L = $(NET.game === 'gs' ? 'gsJoined' : 'rjoined'); if (!L) return; L.innerHTML = '';
+  const L = $(NET.game === 'gs' ? 'gsJoined' : NET.game === 'uc' ? 'ucJoined' : NET.game === 'in' ? 'inJoined' : 'rjoined'); if (!L) return; L.innerHTML = '';
   if (!NET.list.length) { const e = document.createElement('p'); e.className = 'hint'; e.textContent = 'Nobody here yet.'; L.append(e); }
   NET.list.forEach((p, i) => { const r = document.createElement('div'); r.className = 'rj' + (p.online ? '' : ' off');
     const k = document.createElement('span'); k.className = 'k'; kFill(k, p, i); const n = document.createElement('span'); n.textContent = p.name + (p.online ? '' : ' (left)'); r.append(k, n); L.append(r); });
-  $('pstart').disabled = NET.mode === 'online' && !NET.list.some(p => p.online); $('gsStart').disabled = !NET.list.some(p => p.online);
+  $('pstart').disabled = NET.mode === 'online' && !NET.list.some(p => p.online); $('gsStart').disabled = !NET.list.some(p => p.online); $('gsMix').textContent = NET.list.some(p => p.online) ? '' : 'Needs at least 1 player to start.'; $('ucStart').disabled = NET.list.filter(p => p.online).length < 3; if (NET.game === 'uc') ucMix(); if (NET.game === 'in') inMix();
   if (NET.mode === 'online') netSync(true);
 }
 // guesses as they come in; click a wrong one to accept it anyway
@@ -2255,6 +2423,8 @@ async function roundImg(r, list = P.list) {
 }
 async function doSync() {
   if (NET.game === 'gs') return gsSync();
+  if (NET.game === 'uc') return ucSync();
+  if (NET.game === 'in') return inSync();
   const conns = NET.list.filter(p => p.online && p.conn).map(p => p.conn); if (!conns.length) return;
   const players = (NET.started ? P.players : NET.list).map((p, i) => ({ name: p.name, av: p.av, score: p.score || 0, on: NET.started ? !!(NET.list.find(x => x.name === p.name) || {}).online : p.online }));
   if (!NET.started) { conns.forEach(c => send(c, { t: 'state', phase: 'lobby', players })); return; }
@@ -2352,9 +2522,10 @@ function jChips(el, players) {
 function jRender() {
   const st = J.st; if (!st) return;
   jChips($('jscores'), st.players);
+  const ucm = (st.mode === 'uc' || st.mode === 'in') && st.phase === 'play'; $('jstage').hidden = ucm; $('juc').hidden = !ucm; $('jinBar').hidden = true; if (ucm) $('jform').hidden = true;
   const W = $('jwait'), wt = $('jwaitt');
   if (st.phase === 'lobby' || st.phase === 'end') $('jact').innerHTML = '';
-  if (st.phase === 'lobby') { W.classList.add('on'); $('jwaith').textContent = st.mode === 'gs' ? "YOU'RE IN! · GUESS SOMETHING" : "YOU'RE IN!"; wt.textContent = 'Waiting for the host to start…'; $('jrank').innerHTML = ''; $('jform').hidden = true; $('jinfo').textContent = ''; return; }
+  if (st.phase === 'lobby') { W.classList.add('on'); $('jwaith').textContent = st.mode === 'gs' ? "YOU'RE IN! · GUESS SOMETHING" : st.mode === 'uc' ? "YOU'RE IN! · UNDERCOVER" : st.mode === 'in' ? "YOU'RE IN! · INSIDER" : "YOU'RE IN!"; wt.textContent = 'Waiting for the host to start. ' + ({ gs: "When a picture shows, be first to press Buzz, then type where it's from.", uc: 'You get a secret word. Give one clue each round, then vote out whoever has a different word.', in: 'Ask the Master yes or no questions to find the word, then vote for the Insider who already knew it.' }[st.mode] || ''); $('jrank').innerHTML = ''; $('jform').hidden = true; $('jinfo').textContent = ''; return; }
   if (st.phase === 'end') {
     W.classList.add('on'); $('jwaith').textContent = "THAT'S A WRAP!"; wt.textContent = ''; $('jform').hidden = true; $('jans').classList.remove('on');
     const R = $('jrank'); R.innerHTML = ''; st.players.slice().sort((a, b) => b.score - a.score).forEach((p, k) => { const li = document.createElement('li'); const m = document.createElement('span'); m.className = 'm';
@@ -2363,6 +2534,8 @@ function jRender() {
     return;
   }
   if (st.mode === 'gs') { W.classList.remove('on'); $('jrank').innerHTML = ''; jGS(st); return; }
+  if (st.mode === 'uc') { W.classList.remove('on'); $('jrank').innerHTML = ''; jUC(st); return; }
+  if (st.mode === 'in') { W.classList.remove('on'); $('jrank').innerHTML = ''; jIN(st); return; }
   W.classList.remove('on'); $('jform').hidden = true; $('jrank').innerHTML = ''; jActions(st);
   setIc($('jinfo'), `Round ${st.round + 1} of ${st.total} · worth ${st.worth}` + (st.bonus ? '   {star} Bonus ×2' : ''));
   const im = $('jimg');
@@ -2620,6 +2793,600 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowRight') gsNext();
 });
 
+// ==================== MODE: UNDERCOVER (online word game) ====================
+// Civilians share a word, the Undercover gets a similar one, Mr. White gets none.
+// Each round: everyone describes their word, the room discusses, then votes one player out.
+const UC_WORDS = [['กาแฟ', 'ชา'], ['หมา', 'แมว'], ['ทะเล', 'สระว่ายน้ำ'], ['ข้าวมันไก่', 'ข้าวขาหมู'], ['รถไฟฟ้า', 'รถเมล์'],
+  ['โรงหนัง', 'คอนเสิร์ต'], ['ไอศกรีม', 'โยเกิร์ต'], ['หมอ', 'พยาบาล'], ['โทรศัพท์', 'แท็บเล็ต'], ['ส้มตำ', 'ยำวุ้นเส้น']];
+const UC_ROLE = { civ: 'Civilian', uc: 'Undercover', mw: 'Mr. White' };
+const UC = { players: [], phase: 'lobby', pair: ['', ''], order: [], talk: [], spk: 0, start: 0, round: 0, ready: new Set(), votes: new Map(), cand: null, tie: [],
+  out: -1, tally: {}, mwGuess: '', win: null, score: {}, used: new Set(), peek: false, mix: '', t: 0 };
+if (/mocknet/.test(location.search)) window.UC = UC; // test hook only
+const ucCustom = () => { try { const a = JSON.parse(localStorage.getItem('ga-uc-words') || '[]'); return Array.isArray(a) ? a.filter(p => Array.isArray(p) && p[0] && p[1]).map(p => [String(p[0]).slice(0, 40), String(p[1]).slice(0, 40)]) : []; } catch (e) { return []; } };
+const ucPool = () => [...UC_WORDS, ...ucCustom()];
+const ucMix_ = arr => arr.filter(Boolean).join(', ');
+const ucOn = i => !!(UC.players[i] && (NET.list.find(x => x.name === UC.players[i].name) || {}).online);
+const ucAlive = () => UC.players.map((p, i) => i).filter(i => UC.players[i].alive);
+const ucVoters = () => ucAlive().filter(ucOn);
+const ucShuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ucAuto = n => (n < 5 ? [1, 0] : n < 7 ? [1, 1] : n < 9 ? [2, 1] : n < 13 ? [3, 1] : [4, 2]);
+function ucCounts(n) { // how many Undercover and Mr. White, kept so Civilians always outnumber them
+  let [u, w] = ucAuto(n); const su = $('ucU').value, sw = $('ucW').value;
+  if (su !== 'auto') u = +su; if (sw !== 'auto') w = +sw; if (u + w < 1) u = 1;
+  while (n - u - w < Math.max(2, u + w + 1) && u + w > 1) { if (w > 0) w--; else u--; }
+  return [u, w];
+}
+const ucMixText = (n, u, w) => ucMix_([`${n - u - w} Civilians`, `${u} Undercover`, w ? `${w} Mr. White` : '']);
+function ucMix() { const n = NET.list.filter(p => p.online).length, M = $('ucMix'); if (!M) return;
+  if (n < 3) { M.textContent = `Needs at least 3 players (${n} here).`; return; } const [u, w] = ucCounts(n); M.textContent = `With ${n} players: ` + ucMixText(n, u, w) + '.'; }
+function ucWordsUI() {
+  const pool = ucPool(), S = $('ucPair'), keep = S.value;
+  S.innerHTML = ''; S.append(new Option(`Random pair (${pool.length})`, 'rand'));
+  pool.forEach((p, k) => S.append(new Option(`${p[0]} / ${p[1]}`, String(k))));
+  S.value = [...S.options].some(x => x.value === keep) ? keep : 'rand';
+  $('ucWN').textContent = pool.length; const L = $('ucList'); L.innerHTML = '';
+  pool.forEach((p, k) => { const r = document.createElement('div'); r.className = 'ucw'; const t = document.createElement('span'); t.textContent = `${p[0]} / ${p[1]}`; r.append(t);
+    if (k >= UC_WORDS.length) { const x = document.createElement('button'); x.type = 'button'; x.className = 'icon'; x.setAttribute('aria-label', `Delete ${p[0]} / ${p[1]}`); setIc(x, '{close}');
+      x.onclick = () => { const c = ucCustom(); c.splice(k - UC_WORDS.length, 1); try { localStorage.setItem('ga-uc-words', JSON.stringify(c)); } catch (e) {} ucWordsUI(); }; r.append(x); }
+    else r.classList.add('base');
+    L.append(r); });
+  const mine = pool.length - UC_WORDS.length; $('ucWS').textContent = `${UC_WORDS.length} built-in` + (mine ? `, ${mine} added by you` : '') + '. Tap to see them or add your own.';
+}
+function ucOpen() {
+  $('uc').hidden = false; document.body.style.overflow = 'hidden'; $('ucLobby').hidden = false; $('ucPlay').hidden = true; $('ucInfo').textContent = ''; $('ucRoom').textContent = '';
+  setIc($('ucMute'), SFX.muted ? '{mute}' : '{sound}');
+  NET.game = 'uc'; NET.mode = 'online'; NET.started = false; UC.phase = 'lobby'; UC.score = {}; netOpenRoom(); ucWordsUI(); netLobby();
+}
+function ucExit() { clearTimeout(UC.t); netCloseRoom(); NET.game = 'hidden'; NET.mode = 'local'; Big.clear(); $('bigmsg').className = ''; UC.phase = 'lobby'; UC.players = []; $('uc').hidden = true; document.body.style.overflow = ''; }
+function ucLobby() { clearTimeout(UC.t); NET.started = false; UC.phase = 'lobby'; $('ucLobby').hidden = false; $('ucPlay').hidden = true; $('ucInfo').textContent = ''; ucWordsUI(); netLobby(); }
+function ucStart() {
+  const ps = NET.list.filter(p => p.online);
+  if (ps.length < 3) { $('ucStat').textContent = 'Undercover needs at least 3 players.'; return; }
+  const pool = ucPool(); let pk = $('ucPair').value;
+  if (pk === 'rand') { let free = pool.map((p, k) => k).filter(k => !UC.used.has(pool[k].join('|'))); if (!free.length) { UC.used.clear(); free = pool.map((p, k) => k); } pk = free[Math.floor(Math.random() * free.length)]; }
+  const pair = pool[+pk] || pool[0]; UC.used.add(pair.join('|')); $('ucPair').value = 'rand';
+  UC.pair = Math.random() < .5 ? [pair[1], pair[0]] : [pair[0], pair[1]]; // either word can be the Civilians' one
+  const [u, w] = ucCounts(ps.length); UC.mix = ucMixText(ps.length, u, w);
+  const roles = ucShuffle([...Array(u).fill('uc'), ...Array(w).fill('mw'), ...Array(ps.length - u - w).fill('civ')]);
+  UC.players = ps.map((p, i) => ({ name: p.name, av: p.av, role: roles[i], alive: true, won: false, got: 0 }));
+  UC.players.forEach(p => { if (!(p.name in UC.score)) UC.score[p.name] = 0; });
+  UC.order = ucShuffle(UC.players.map((p, i) => i)); const f = UC.order.findIndex(i => UC.players[i].role !== 'mw'); UC.order = [...UC.order.slice(f), ...UC.order.slice(0, f)]; // Mr. White never speaks first
+  UC.start = 0; UC.round = 1; UC.spk = 0; UC.talk = []; UC.ready = new Set(); UC.votes = new Map(); UC.cand = null; UC.tie = []; UC.out = -1; UC.tally = {}; UC.mwGuess = ''; UC.win = null; UC.peek = false;
+  NET.started = true; $('ucLobby').hidden = true; $('ucPlay').hidden = false; $('ucRoom').textContent = 'Room ' + NET.code;
+  UC.phase = 'words'; SFX.start(); Big.banner('{mask} UNDERCOVER', 'Check your phone for your secret word', 'gold', 2000); ucRender(); netSync(true);
+}
+function ucDescribe() {
+  clearTimeout(UC.t); const n = UC.order.length; UC.talk = [];
+  for (let k = 0; k < n; k++) { const i = UC.order[(UC.start + k) % n]; if (UC.players[i].alive) UC.talk.push(i); }
+  UC.spk = 0; UC.phase = 'describe'; UC.tally = {}; SFX.whoosh(); Big.banner('ROUND ' + UC.round, 'One short clue each. Never say the word itself!', 'stake', 1700); ucRender(); netSync(true);
+}
+function ucNextSpk() {
+  if (UC.phase !== 'describe') return; UC.spk++; SFX.pop();
+  if (UC.spk >= UC.talk.length) { UC.phase = 'discuss'; SFX.whoosh(); Big.banner('{team} DISCUSS', 'Whose clue sounded off?', 'fire', 1500); }
+  ucRender(); netSync(true);
+}
+function ucVote(cand) {
+  clearTimeout(UC.t); UC.phase = 'vote'; UC.votes = new Map(); UC.tieAgain = false; UC.cand = cand && cand.length ? cand : null; UC.tally = {};
+  SFX.whoosh(); Big.banner('{search} VOTE', UC.cand ? 'Tie-break: ' + UC.cand.map(k => UC.players[k].name).join(' or ') : 'Tap who you think is the Undercover', 'stake', 1500); ucRender(); netSync(true);
+}
+function ucCount() {
+  if (UC.phase !== 'vote' || !UC.votes.size) return; clearTimeout(UC.t);
+  const t = {}; UC.votes.forEach(k => { t[k] = (t[k] || 0) + 1; }); UC.tally = t;
+  const max = Math.max(...Object.values(t)), top = Object.keys(t).filter(k => t[k] === max).map(Number);
+  if (top.length > 1) {
+    const again = !!UC.cand; UC.tie = top; UC.tieAgain = again; UC.phase = 'tie'; SFX.buzz();
+    if (!again) { Big.banner('{dice} TIE!', top.map(k => UC.players[k].name).join(' vs ') + ': one more clue each', 'stake', 2000); ucRender(); netSync(true); return; }
+    const k = top[Math.floor(Math.random() * top.length)]; Big.banner('{dice} TIE AGAIN', 'Fate picks… ' + UC.players[k].name, 'stake', 1700); ucRender(); netSync(true);
+    UC.t = setTimeout(() => ucOut(k), 1800); return;
+  }
+  ucOut(top[0]);
+}
+function ucOut(k) {
+  clearTimeout(UC.t); const p = UC.players[k]; p.alive = false; UC.out = k; UC.cand = null; UC.tie = []; UC.tieAgain = false; UC.phase = 'reveal';
+  if (p.role === 'mw') { UC.phase = 'mrwhite'; UC.mwGuess = ''; SFX.reveal(); Big.banner('{eye} ' + p.name, 'is Mr. White! One guess at the word…', 'hs', 2200); }
+  else if (p.role === 'uc') { SFX.jackpot(); flash(); Big.banner('{mask} ' + p.name, 'was an Undercover!', 'gold', 2000); }
+  else { SFX.sad(); screenFx('shake', 450); Big.banner('{close} ' + p.name, 'was a Civilian…', 'red', 2000); }
+  ucRender(); netSync(true);
+  if (p.role !== 'mw') UC.t = setTimeout(ucCheck, 2100);
+}
+function ucCheck() {
+  const al = ucAlive(), civ = al.filter(i => UC.players[i].role === 'civ').length, inf = al.length - civ;
+  if (!inf) return ucWin('civ'); if (civ <= 1) return ucWin('inf');
+  UC.phase = 'next'; ucRender(); netSync(true);
+}
+function ucNextRound() {
+  if (UC.phase !== 'next') return; UC.round++; const n = UC.order.length;
+  for (let k = 1; k <= n; k++) { const s = (UC.start + k) % n; if (UC.players[UC.order[s]].alive) { UC.start = s; break; } }
+  ucDescribe();
+}
+function ucMW(ok) {
+  if (UC.phase !== 'mrwhite') return; const p = UC.players[UC.out];
+  if (ok) { ucWin('mw'); return; }
+  SFX.buzz(); screenFx('shake', 400); Big.banner('{close} WRONG GUESS', `${p.name} is out`, 'red', 1500); UC.phase = 'reveal'; ucRender(); netSync(true);
+  UC.t = setTimeout(ucCheck, 1600);
+}
+function ucWin(side) {
+  clearTimeout(UC.t); const team = { civ: ['civ'], inf: ['uc', 'mw'], mw: [] }[side], pts = { civ: 2, uc: 10, mw: 6 };
+  UC.players.forEach((p, i) => { p.won = side === 'mw' ? i === UC.out : team.includes(p.role); p.got = p.won ? pts[p.role] : 0; UC.score[p.name] = (UC.score[p.name] || 0) + p.got; });
+  UC.win = side; UC.phase = 'over';
+  const title = side === 'civ' ? '{check} CIVILIANS WIN' : side === 'mw' ? '{eye} MR. WHITE WINS' : '{mask} INFILTRATORS WIN';
+  const sub = side === 'mw' ? `${UC.players[UC.out].name} guessed the word!` : side === 'civ' ? 'Every infiltrator was caught' : 'They blended in to the end';
+  SFX.fanfare(); Big.banner(title, sub, 'hs', 2800); Big.fireworks(2600); ucRender(); netSync(true);
+}
+// a player tapped something on their phone
+function ucRecv(conn, d) {
+  const who = NET.list.find(x => x.conn === conn); if (!who || !NET.started) return;
+  const i = UC.players.findIndex(x => x.name === who.name); if (i < 0) return;
+  if (d.t === 'act') {
+    if (d.a === 'ready' && UC.phase === 'words') { UC.ready.add(i); SFX.pop(); ucRender(); netSync(true);
+      if (UC.players.every((p, k) => UC.ready.has(k) || !ucOn(k))) { clearTimeout(UC.t); UC.t = setTimeout(() => { if (UC.phase === 'words') ucDescribe(); }, 900); } }
+    else if (d.a === 'done' && UC.phase === 'describe' && UC.talk[UC.spk] === i) ucNextSpk();
+    else if (d.a === 'vote' && UC.phase === 'vote') {
+      const k = +d.k; if (!UC.players[i].alive || !UC.players[k] || !UC.players[k].alive || k === i || (UC.cand && !UC.cand.includes(k))) return;
+      UC.votes.set(i, k); SFX.pop(); ucRender(); netSync(true);
+      if (ucVoters().every(v => UC.votes.has(v))) { clearTimeout(UC.t); UC.t = setTimeout(ucCount, 700); }
+    }
+    return;
+  }
+  if (d.t === 'guess' && UC.phase === 'mrwhite' && i === UC.out && !UC.mwGuess) { UC.mwGuess = String(d.text || '').trim().slice(0, 40); if (!UC.mwGuess) return; SFX.pop(); ucRender(); netSync(true); }
+}
+// host screen
+function ucSeat(p, i, o) {
+  const el = document.createElement(o.btn ? 'button' : 'div'); el.className = 'seat' + (o.cls || ''); if (o.btn) el.type = 'button';
+  const k = document.createElement('span'); k.className = 'k'; kFill(k, p, i);
+  const n = document.createElement('span'); n.className = 'sn'; n.textContent = p.name + (o.you ? ' (you)' : '');
+  const t = document.createElement('span'); t.className = 'tag' + (o.tagc ? ' ' + o.tagc : ''); setIc(t, o.tag || ''); if (!o.tag) t.hidden = true;
+  el.append(k, n, t);
+  if (o.num) { const m = document.createElement('span'); m.className = 'num'; m.textContent = o.num; el.append(m); }
+  if (o.votes) { const v = document.createElement('span'); v.className = 'vc'; v.textContent = o.votes; v.title = o.votes + ' vote' + (o.votes > 1 ? 's' : ''); el.append(v); }
+  return el;
+}
+function ucRender() {
+  if (UC.phase === 'lobby' || !UC.players.length) return;
+  const ph = UC.phase, al = ucAlive(), over = ph === 'over', outP = UC.players[UC.out];
+  setIc($('ucInfo'), over ? 'Game over' : `Round ${UC.round} · ${al.length} of ${UC.players.length} still in`);
+  const spk = ph === 'describe' ? UC.players[UC.talk[UC.spk]] : null, voters = ucVoters();
+  const head = {
+    words: ['Read your secret word', `${UC.ready.size} of ${UC.players.length} ready. This game: ${UC.mix}.`],
+    describe: [spk ? `${spk.name} is describing` : 'Describing', 'One short clue about your word, out loud. Never say the word itself.'],
+    discuss: ['Discuss', 'Whose clue sounded off? Talk it over, then start the vote.'],
+    vote: ['Vote', `${UC.votes.size} of ${voters.length} voted` + (UC.cand ? `. Tie-break: only ${UC.cand.map(k => UC.players[k].name).join(' or ')} can be voted.` : '.')],
+    tie: ['Tie!', UC.tieAgain ? 'Tied again, so one of them is picked at random.' : `${UC.tie.map(k => UC.players[k].name).join(' and ')}: say one more clue each, then vote again.`],
+    reveal: [outP ? `${outP.name} was ${outP.role === 'uc' ? 'an Undercover' : outP.role === 'mw' ? 'Mr. White' : 'a Civilian'}` : '', 'Checking who is left…'],
+    next: [outP ? `${outP.name} was ${outP.role === 'uc' ? 'an Undercover' : 'a Civilian'}` : 'Next round', `The game goes on. This game: ${UC.mix}.`],
+    mrwhite: [outP ? `${outP.name} is Mr. White` : 'Mr. White', "One guess at the Civilians' word. Right means Mr. White wins."],
+    over: [UC.win === 'civ' ? 'Civilians win' : UC.win === 'mw' ? 'Mr. White wins' : 'The infiltrators win', UC.win === 'mw' ? `${outP.name} guessed the word.` : UC.win === 'civ' ? 'Every infiltrator was caught.' : 'They blended in to the end.'],
+  }[ph] || ['', ''];
+  $('ucPhase').textContent = head[0]; $('ucSub').textContent = head[1];
+  // seats
+  const S = $('ucSeats'); S.innerHTML = ''; const showV = ['tie', 'reveal', 'next', 'mrwhite'].includes(ph);
+  UC.players.forEach((p, i) => {
+    const o = { cls: '' }; const ti = UC.talk.indexOf(i);
+    if (!p.alive || over) { o.tag = UC_ROLE[p.role]; o.tagc = p.role; }
+    if (!p.alive && !over) o.cls += ' out';
+    if (over) { if (p.won) { o.cls += ' won'; o.tag += ` +${p.got}`; } }
+    else if (p.alive) {
+      if (ph === 'words') o.tag = UC.ready.has(i) ? '{check} ready' : 'reading…';
+      if (ph === 'describe' && ti >= 0) { o.num = ti + 1; if (ti === UC.spk) { o.cls += ' spk'; o.tag = 'speaking'; } else if (ti < UC.spk) o.tag = '{check} done'; }
+      if (ph === 'vote') { o.tag = UC.votes.has(i) ? '{check} voted' : ucOn(i) ? 'thinking…' : 'offline'; if (UC.cand && UC.cand.includes(i)) o.cls += ' cand'; }
+      if (ph === 'tie' && UC.tie.includes(i)) o.cls += ' cand';
+    }
+    if (showV && UC.tally[i]) o.votes = UC.tally[i];
+    if (!ucOn(i)) o.cls += ' off';
+    S.append(ucSeat(p, i, o));
+  });
+  // host buttons
+  const P2 = $('ucPanel'); P2.innerHTML = '';
+  const btn = (t, cls, fn, sub, dis) => { const b = document.createElement('button'); b.className = cls || ''; setIc(b, t); if (sub) { const s2 = document.createElement('small'); s2.textContent = sub; b.append(s2); } b.disabled = !!dis; b.onclick = fn; P2.append(b); return b; };
+  if (ph === 'words') btn('Start describing {next}', 'primary', ucDescribe, '(→)');
+  else if (ph === 'describe') { btn(UC.spk < UC.talk.length - 1 ? 'Next speaker {next}' : 'Everyone spoke {next}', 'primary', ucNextSpk, '(→)'); }
+  else if (ph === 'discuss') btn('{search}Start the vote', 'primary', () => ucVote(), '(→)');
+  else if (ph === 'vote') btn('Count votes now', '', ucCount, UC.votes.size ? '' : 'waiting for votes', !UC.votes.size);
+  else if (ph === 'tie' && !UC.tieAgain) btn('{search}Vote again', 'primary', () => ucVote(UC.tie), '(→)');
+  else if (ph === 'next') btn('Next round {next}', 'primary', ucNextRound, '(→)');
+  else if (ph === 'mrwhite') {
+    const g = document.createElement('div'); g.className = 'gsguess'; g.textContent = UC.mwGuess ? `“${UC.mwGuess}”` : 'Waiting for the guess…'; P2.append(g);
+    if (UC.mwGuess) { const h = document.createElement('p'); h.className = 'gshint'; h.textContent = `Civilians' word: ${UC.pair[0]}` + (isRight(UC.mwGuess, UC.pair[0]) ? '  (looks right)' : ''); P2.append(h); }
+    btn('{check}Correct', 'ok', () => ucMW(true), '(C)'); btn('{close}Wrong', 'no', () => ucMW(false), '(X)');
+  } else if (over) { btn('{shuffle}New game', 'primary', ucStart, 'new words, same players'); btn('{team}Back to lobby', '', ucLobby); btn('Exit', '', ucExit); }
+  // words: hidden unless the host peeks, always shown at the end
+  const show = UC.peek || over; setIc($('ucPeek'), UC.peek ? '{eyeoff}Hide words' : '{eye}Show words'); $('ucPeek').hidden = over;
+  const B = $('ucWordsBox'); B.hidden = !show; B.innerHTML = `<span><span class="tag civ">Civilians</span><b>${escT(UC.pair[0])}</b></span><span><span class="tag uc">Undercover</span><b>${escT(UC.pair[1])}</b></span>`;
+  // total points across games in this room
+  const Sc = $('ucScores'); Sc.innerHTML = '';
+  UC.players.slice().map((p, i) => ({ p, i })).sort((a, b) => (UC.score[b.p.name] || 0) - (UC.score[a.p.name] || 0)).forEach(({ p, i }) => { const c = document.createElement('div'); c.className = 'chip';
+    const k = document.createElement('span'); k.className = 'k'; kFill(k, p, i); const n = document.createElement('span'); n.textContent = p.name; const s = document.createElement('span'); s.className = 's'; s.textContent = UC.score[p.name] || 0; c.append(k, n, s); Sc.append(c); });
+}
+// what each phone gets: the shared picture of the table, plus that player's own secret word
+function ucSync() {
+  const live = NET.list.filter(p => p.online && p.conn); if (!live.length) return;
+  if (!NET.started) { const players = NET.list.map(p => ({ name: p.name, av: p.av, score: UC.score[p.name] || 0, on: p.online })); live.forEach(c => send(c.conn, { t: 'state', mode: 'uc', phase: 'lobby', players })); return; }
+  const ph = UC.phase, over = ph === 'over', showV = ['tie', 'reveal', 'next', 'mrwhite'].includes(ph);
+  const players = UC.players.map((p, i) => ({ name: p.name, av: p.av, score: UC.score[p.name] || 0, on: ucOn(i) }));
+  const seats = UC.players.map((p, i) => ({ name: p.name, av: p.av, alive: p.alive, on: ucOn(i), role: !p.alive || over ? p.role : null, ready: ph === 'words' && UC.ready.has(i),
+    voted: ph === 'vote' && UC.votes.has(i), votes: showV ? UC.tally[i] || 0 : 0, num: ph === 'describe' && UC.talk.indexOf(i) >= 0 ? UC.talk.indexOf(i) + 1 : 0,
+    spk: ph === 'describe' && UC.talk[UC.spk] === i, done: ph === 'describe' && UC.talk.indexOf(i) >= 0 && UC.talk.indexOf(i) < UC.spk, won: over && p.won, got: over ? p.got : 0,
+    cand: (ph === 'vote' && !!UC.cand && UC.cand.includes(i)) || (ph === 'tie' && UC.tie.includes(i)) }));
+  const outP = UC.players[UC.out];
+  const base = { t: 'state', mode: 'uc', phase: 'play', uphase: ph, round: UC.round, players, seats, mix: UC.mix, cand: UC.cand ? UC.cand.map(k => UC.players[k].name) : null,
+    tie: UC.tie.map(k => UC.players[k].name), tieAgain: ph === 'tie' && !!UC.tieAgain, speaker: ph === 'describe' && UC.players[UC.talk[UC.spk]] ? UC.players[UC.talk[UC.spk]].name : null,
+    out: outP ? { name: outP.name, role: outP.role } : null, mwGuess: ph === 'mrwhite' || over ? UC.mwGuess : '', win: over ? UC.win : null, words: over ? UC.pair : null,
+    voted: UC.votes.size, voters: ph === 'vote' ? ucVoters().length : 0 };
+  live.forEach(c => { const i = UC.players.findIndex(p => p.name === c.name), me = UC.players[i];
+    send(c.conn, Object.assign({}, base, { me: me ? { word: me.role === 'mw' ? '' : me.role === 'uc' ? UC.pair[1] : UC.pair[0], mw: me.role === 'mw', alive: me.alive,
+      role: !me.alive || over ? me.role : null, vote: UC.votes.has(i) ? UC.players[UC.votes.get(i)].name : null, ready: UC.ready.has(i), i } : null })); });
+}
+// player phone for this mode
+function jUC(st) {
+  const ph = st.uphase, me = st.me, over = ph === 'over', A = $('jact'); A.innerHTML = ''; $('jform').hidden = true;
+  setIc($('jinfo'), over ? 'Game over' : `Round ${st.round} · ${st.seats.filter(s => s.alive).length} of ${st.seats.length} still in`);
+  const M = $('jucMsg'); M.className = 'jmsg'; const say = (t, hot) => { setIc(M, t); M.className = 'jmsg' + (hot ? ' hot' : ''); };
+  const btn = (label, cls, a, extra) => { const b = document.createElement('button'); b.className = cls || ''; setIc(b, label); b.onclick = () => { b.disabled = true; jAct(a, extra); }; A.append(b); return b; };
+  // the secret word card
+  const C = $('jucCard'); C.className = 'uccard'; const lbl = $('jucLbl'), W = $('jucWord'), sub = $('jucSub');
+  if (!me) { lbl.textContent = 'Game in progress'; W.textContent = 'Watching'; sub.textContent = "You'll get a word in the next game."; }
+  else if (me.mw) { C.classList.add('mw'); lbl.textContent = 'You are'; W.textContent = 'Mr. White'; sub.textContent = 'You have no word. Listen closely and blend in.'; }
+  else { lbl.textContent = 'Your secret word'; W.textContent = me.word; sub.textContent = J.ucHide ? 'Tap to show' : 'Tap to hide'; }
+  if (me && !me.mw && J.ucHide && !over) C.classList.add('hid');
+  if (me && !me.alive && !over) { C.classList.add('dead'); sub.textContent = `You're out. You were ${me.role === 'uc' ? 'an Undercover' : me.role === 'mw' ? 'Mr. White' : 'a Civilian'}.`; }
+  if (over && st.words) { sub.textContent = `Civilians: ${st.words[0]}   Undercover: ${st.words[1]}`; if (me) lbl.textContent = `You were ${UC_ROLE[me.role]}`; }
+  // the table
+  const S = $('jucSeats'); S.innerHTML = ''; const voting = ph === 'vote' && me && me.alive;
+  st.seats.forEach((s, k) => {
+    const o = { cls: '', you: me && k === me.i };
+    if (s.role) { o.tag = UC_ROLE[s.role] + (s.won ? ` +${s.got}` : ''); o.tagc = s.role; }
+    if (!s.alive && !over) o.cls += ' out';
+    if (s.won) o.cls += ' won';
+    if (s.alive && !over) {
+      if (ph === 'words') o.tag = s.ready ? '{check} ready' : 'reading…';
+      if (ph === 'describe' && s.num) { o.num = s.num; if (s.spk) { o.cls += ' spk'; o.tag = 'speaking'; } else if (s.done) o.tag = '{check} done'; }
+      if (ph === 'vote') o.tag = s.voted ? '{check} voted' : 'thinking…';
+    }
+    if (s.cand) o.cls += ' cand'; if (s.votes) o.votes = s.votes; if (s.on === false) o.cls += ' off';
+    const can = voting && s.alive && k !== me.i && (!st.cand || st.cand.includes(s.name));
+    if (voting) { o.btn = true; if (me.vote === s.name) o.cls += ' picked'; }
+    const el = ucSeat(s, k, o);
+    if (voting) { el.disabled = !can; if (can) el.onclick = () => { jAct('vote', { k }); }; }
+    S.append(el);
+  });
+  // what to do now
+  const outRole = st.out ? (st.out.role === 'uc' ? 'an Undercover' : st.out.role === 'mw' ? 'Mr. White' : 'a Civilian') : '';
+  if (!me) say('Watching this game. You join the next one.');
+  else if (ph === 'words') { if (me.ready) say("Got it. Waiting for the others…"); else { say(me.mw ? "You're Mr. White. Bluff your way through!" : 'Remember your word and keep it secret.', true); btn('{check}Got it', 'primary', 'ready'); } }
+  else if (ph === 'describe') { if (st.speaker === J.name) { say('Your turn! Give one short clue out loud. Never say the word.', true); btn('{check}Done', 'primary', 'done'); } else say(`${st.speaker} is describing…`); }
+  else if (ph === 'discuss') say('{team} Discuss! Whose clue sounded off?', true);
+  else if (ph === 'vote') { if (!me.alive) say("You're out. Watch the vote."); else if (me.vote) say(`You voted ${me.vote}. Tap someone else to change it.`); else say(st.cand ? `Tie-break! Vote ${st.cand.join(' or ')}.` : 'Tap who you think is the Undercover.', true); }
+  else if (ph === 'tie') say(st.tieAgain ? 'Tied again! Fate is picking…' : `Tie! ${st.tie.join(' and ')}: one more clue each.`, true);
+  else if (ph === 'reveal' || ph === 'next') say(st.out ? `${st.out.name} was ${outRole}.` + (ph === 'next' ? ' Next round soon…' : '') : '', true);
+  else if (ph === 'mrwhite') {
+    if (st.out && st.out.name === J.name) { if (st.mwGuess) say(`You guessed “${st.mwGuess}”. The host is checking…`, true); else { say("Caught! One guess: what's the Civilians' word?", true); $('jform').hidden = false; $('jguess').placeholder = "The Civilians' word…"; $('jsend').disabled = false; setTimeout(() => $('jguess').focus(), 30); } }
+    else say(st.mwGuess ? `Mr. White guessed “${st.mwGuess}”…` : `${st.out ? st.out.name : 'Mr. White'} is Mr. White and gets one guess…`, true);
+  } else if (over) say(st.win === 'civ' ? '{check} Civilians win!' : st.win === 'mw' ? '{eye} Mr. White guessed the word and wins!' : '{mask} The infiltrators win!', true);
+}
+$('jucCard').onclick = () => { if (!J.st || !J.st.me || J.st.me.mw || (J.st.mode === 'in' && J.st.me.role !== 'insider')) return; if (J.st.mode === 'in') { J.ucHide = !J.ucHide; jIN(J.st); return; } J.ucHide = !J.ucHide; jUC(J.st); };
+// home card + host wiring
+$('modeUC').onclick = ucOpen; $('ucExit').onclick = ucExit; $('ucStart').onclick = ucStart;
+$('ucPeek').onclick = () => { UC.peek = !UC.peek; ucRender(); };
+['ucU', 'ucW'].forEach(id => { $(id).onchange = ucMix; });
+$('ucCopy').onclick = async () => { try { await navigator.clipboard.writeText(joinLink()); $('ucStat').textContent = 'Link copied. Send it to your friends.'; } catch (e) { $('ucStat').textContent = 'Copy is blocked here. The code is ' + NET.code + '.'; } };
+$('ucMute').onclick = () => { SFX.toggle(); setIc($('ucMute'), SFX.muted ? '{mute}' : '{sound}'); };
+$('ucAdd').onsubmit = e => { e.preventDefault(); const a = $('ucA').value.trim(), b = $('ucB').value.trim();
+  if (!a || !b) { $('ucAddMsg').textContent = 'Type both words.'; return; } if (normAns(a) === normAns(b)) { $('ucAddMsg').textContent = 'The two words must be different.'; return; }
+  const c = ucCustom(); c.push([a.slice(0, 40), b.slice(0, 40)]); try { localStorage.setItem('ga-uc-words', JSON.stringify(c)); } catch (e2) {}
+  $('ucA').value = $('ucB').value = ''; ucWordsUI(); $('ucPair').value = String(ucPool().length - 1); $('ucAddMsg').textContent = `Added “${a} / ${b}”. The next game uses it.`; $('ucA').focus(); };
+document.addEventListener('keydown', e => {
+  if ($('uc').hidden || $('ucPlay').hidden || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase(), ph = UC.phase;
+  if (e.key === 'ArrowRight') { if (ph === 'words') ucDescribe(); else if (ph === 'describe') ucNextSpk(); else if (ph === 'discuss') ucVote(); else if (ph === 'tie' && !UC.tieAgain) ucVote(UC.tie); else if (ph === 'next') ucNextRound(); }
+  else if (ph === 'mrwhite' && k === 'c') ucMW(true); else if (ph === 'mrwhite' && k === 'x') ucMW(false);
+});
+
+
+// ==================== MODE: INSIDER (online yes/no questions) ====================
+// The Master knows the word and answers only yes / no / I don't know. The Insider secretly knows it too
+// and steers the others there. Find the word in time, then work out who the Insider was.
+const IN_WORDS = ['ร่ม', 'ตู้เย็น', 'ช้าง', 'แปรงสีฟัน', 'เครื่องบิน', 'กล้วย', 'นาฬิกาปลุก', 'กระจก', 'หมอน', 'ทุเรียน',
+  'จักรยาน', 'เทียน', 'กรรไกร', 'แว่นตา', 'ลิฟต์', 'ภูเขาไฟ', 'ปลาวาฬ', 'ไมโครเวฟ', 'ร้านสะดวกซื้อ', 'หม้อหุงข้าว'];
+const IN_ROLE = { master: 'Master', insider: 'Insider', common: 'Common' }, IN_TAG = { master: 'mw', insider: 'uc', common: 'civ' };
+const IN_MAX = 10;
+const IN = { players: [], phase: 'lobby', master: -1, word: '', ready: new Set(), end: 0, qaStart: 0, dur: 300, guesser: -1, picking: false, ans: [],
+  v1: new Map(), v2: new Map(), tally: {}, tie: [], accused: -1, win: null, score: {}, used: new Set(), peek: false, lastM: -1, iv: 0, t: 0, lastTick: -1 };
+if (/mocknet/.test(location.search)) window.IN = IN; // test hook only
+const inCustom = () => { try { const a = JSON.parse(localStorage.getItem('ga-in-words') || '[]'); return Array.isArray(a) ? a.filter(w => typeof w === 'string' && w.trim()).map(w => w.trim().slice(0, 40)) : []; } catch (e) { return []; } };
+const inPool = () => [...IN_WORDS, ...inCustom()];
+const inOn = i => !!(IN.players[i] && (NET.list.find(x => x.name === IN.players[i].name) || {}).online);
+const inHostM = () => $('inMaster').value === 'host';
+const inMMSS = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const inMName = () => (IN.master >= 0 ? IN.players[IN.master].name : 'The host');
+function inLimits() { const lo = inHostM() ? 3 : 4; return [lo, IN_MAX]; }
+function inMix() {
+  const n = NET.list.filter(p => p.online).length, M = $('inMix'); if (!M) return; const [lo, hi] = inLimits();
+  if (n < lo) M.textContent = `Needs at least ${lo} players (${n} here).`;
+  else if (n > hi) M.textContent = `Too many players: ${hi} at most (${n} here).`;
+  else M.textContent = inHostM() ? `With ${n} players: you are the Master, 1 Insider, ${n - 1} Commons.` : `With ${n} players: 1 random Master, 1 Insider, ${n - 2} Commons.`;
+  $('inStart').disabled = n < lo || n > hi;
+}
+function inWordsUI() {
+  const pool = inPool(), S = $('inWord'), keep = S.value;
+  S.innerHTML = ''; S.append(new Option(`Random word (${pool.length})`, 'rand')); pool.forEach((w, k) => S.append(new Option(w, String(k))));
+  S.value = [...S.options].some(x => x.value === keep) ? keep : 'rand'; $('inWN').textContent = pool.length;
+  const L = $('inList'); L.innerHTML = '';
+  pool.forEach((w, k) => { const r = document.createElement('div'); r.className = 'ucw'; const t = document.createElement('span'); t.textContent = w; r.append(t);
+    if (k >= IN_WORDS.length) { const x = document.createElement('button'); x.type = 'button'; x.className = 'icon'; x.setAttribute('aria-label', 'Delete ' + w); setIc(x, '{close}');
+      x.onclick = () => { const c = inCustom(); c.splice(k - IN_WORDS.length, 1); try { localStorage.setItem('ga-in-words', JSON.stringify(c)); } catch (e) {} inWordsUI(); }; r.append(x); }
+    else r.classList.add('base');
+    L.append(r); });
+  const mine = pool.length - IN_WORDS.length; $('inWS').textContent = `${IN_WORDS.length} built-in` + (mine ? `, ${mine} added by you` : '') + '. Tap to see them or add your own.';
+}
+function inOpen() {
+  $('in').hidden = false; document.body.style.overflow = 'hidden'; $('inLobby').hidden = false; $('inPlay').hidden = true; $('inInfo').textContent = ''; $('inRoom').textContent = '';
+  setIc($('inMute'), SFX.muted ? '{mute}' : '{sound}');
+  NET.game = 'in'; NET.mode = 'online'; NET.started = false; IN.phase = 'lobby'; IN.score = {}; netOpenRoom(); inWordsUI(); netLobby();
+}
+function inStop() { clearInterval(IN.iv); IN.iv = 0; clearTimeout(IN.t); }
+function inExit() { inStop(); netCloseRoom(); NET.game = 'hidden'; NET.mode = 'local'; Big.clear(); $('bigmsg').className = ''; IN.phase = 'lobby'; IN.players = []; $('in').hidden = true; document.body.style.overflow = ''; }
+function inLobby() { inStop(); NET.started = false; IN.phase = 'lobby'; $('inLobby').hidden = false; $('inPlay').hidden = true; $('inInfo').textContent = ''; inWordsUI(); netLobby(); }
+function inStart() {
+  const ps = NET.list.filter(p => p.online), [lo, hi] = inLimits();
+  if (ps.length < lo || ps.length > hi) { inMix(); $('inStat').textContent = ps.length < lo ? `Insider needs at least ${lo} players.` : `Insider allows ${hi} players at most.`; return; }
+  const pool = inPool(); let wk = $('inWord').value;
+  if (wk === 'rand') { let free = pool.map((w, k) => k).filter(k => !IN.used.has(pool[k])); if (!free.length) { IN.used.clear(); free = pool.map((w, k) => k); } wk = free[Math.floor(Math.random() * free.length)]; }
+  IN.word = pool[+wk] || pool[0]; IN.used.add(IN.word); $('inWord').value = 'rand';
+  IN.players = ps.map(p => ({ name: p.name, av: p.av, role: 'common', won: false }));
+  IN.players.forEach(p => { if (!(p.name in IN.score)) IN.score[p.name] = 0; });
+  const idx = ucShuffle(IN.players.map((p, i) => i));
+  if (inHostM()) IN.master = -1;
+  else { let m = idx.find(i => IN.players[i].name !== IN.lastM); if (m === undefined) m = idx[0]; IN.master = m; IN.players[m].role = 'master'; IN.lastM = IN.players[m].name; }
+  IN.players[idx.find(i => i !== IN.master)].role = 'insider';
+  IN.dur = (+$('inTime').value || 5) * 60; IN.ready = new Set(); IN.guesser = -1; IN.picking = false; IN.ans = []; IN.v1 = new Map(); IN.v2 = new Map(); IN.tally = {}; IN.tie = []; IN.accused = -1; IN.win = null; IN.peek = false;
+  NET.started = true; $('inLobby').hidden = true; $('inPlay').hidden = false; $('inRoom').textContent = 'Room ' + NET.code;
+  IN.phase = 'look'; SFX.start(); Big.banner('{eye} INSIDER', IN.master < 0 ? 'Check your phone for your role' : `${inMName()} is the Master. Check your role!`, 'gold', 2000); inRender(); netSync(true);
+}
+function inTickLoop() {
+  clearInterval(IN.iv); IN.iv = setInterval(() => {
+    if (IN.phase !== 'qa' && IN.phase !== 'discuss') { clearInterval(IN.iv); IN.iv = 0; return; }
+    const left = IN.end - Date.now(); $('inClock').textContent = inMMSS(left); $('inClock').classList.toggle('low', left < 30000);
+    const s = Math.ceil(left / 1000); if (s <= 10 && s > 0 && s !== IN.lastTick) { IN.lastTick = s; SFX.tick(); }
+    if (left <= 0) { clearInterval(IN.iv); IN.iv = 0; if (IN.phase === 'qa') inTimeUp(); else inVote1(); }
+  }, 250);
+}
+function inQA() {
+  if (IN.phase !== 'look') return; clearTimeout(IN.t);
+  IN.phase = 'qa'; IN.qaStart = Date.now(); IN.end = IN.qaStart + IN.dur * 1000; IN.lastTick = -1;
+  SFX.start(); Big.banner('{search} ASK AWAY!', `Yes or no questions to ${inMName()}. ${IN.dur / 60} minutes!`, 'fire', 1600); inTickLoop(); inRender(); netSync(true);
+}
+function inAnswer(v) {
+  if (IN.phase !== 'qa' || IN.picking) return; IN.ans.push(v);
+  if (v === 'yes') Big.banner('{check} YES', '', 'gold', 800); else if (v === 'no') Big.banner('{close} NO', '', 'red', 800); else Big.banner("I DON'T KNOW", '', 'hs', 800);
+  inRender(); netSync(true);
+}
+function inGot(k) {
+  if (IN.phase !== 'qa' || !IN.players[k] || k === IN.master) return;
+  IN.guesser = k; IN.picking = false; clearInterval(IN.iv);
+  const used = Date.now() - IN.qaStart; IN.end = Date.now() + Math.max(20000, used); IN.lastTick = -1; // the hourglass flips: talk for as long as the questions took
+  IN.phase = 'discuss'; SFX.correct(); flash();
+  Big.banner('{check} ' + IN.players[k].name, `found it: “${IN.word}”! Now, who is the Insider?`, 'gold', 2200); inTickLoop(); inRender(); netSync(true);
+}
+function inTimeUp() { SFX.sad(); screenFx('shake', 500); Big.banner("{close} TIME'S UP", 'Nobody found the word. Everyone loses!', 'red', 2400); IN.t = setTimeout(() => inEnd('none'), 1200); IN.phase = 'timeup'; inRender(); netSync(true); }
+const inV1Voters = () => IN.players.map((p, i) => i).filter(i => i !== IN.guesser && inOn(i));
+const inV2Voters = () => IN.players.map((p, i) => i).filter(i => inOn(i));
+function inVote1() {
+  if (IN.phase !== 'discuss') return; clearInterval(IN.iv); IN.phase = 'vote1'; IN.v1 = new Map(); SFX.whoosh();
+  Big.banner('{search} VOTE', `Is ${IN.players[IN.guesser].name} the Insider?`, 'stake', 1600); inRender(); netSync(true);
+}
+function inCount1() {
+  if (IN.phase !== 'vote1' || !IN.v1.size) return; clearTimeout(IN.t);
+  let yes = 0, no = 0; IN.v1.forEach(v => { if (v) yes++; else no++; }); IN.tally = { yes, no };
+  const g = IN.players[IN.guesser], isIns = g.role === 'insider', accuse = yes > no; // a tie is not a majority
+  if (accuse) { IN.accused = IN.guesser; inEnd(isIns ? 'commons' : 'insider'); return; }
+  if (isIns) { IN.accused = -1; inEnd('insider'); return; }
+  IN.phase = 'vote2'; IN.v2 = new Map(); SFX.whoosh(); Big.banner('{search} NOT THEM', `${g.name} is cleared (${yes} yes, ${no} no). Point at the Insider!`, 'stake', 2000); inRender(); netSync(true);
+}
+const inCanAccuse = (from, k) => !!IN.players[k] && k !== from && k !== IN.master;
+function inCount2() {
+  if (IN.phase !== 'vote2' || !IN.v2.size) return; clearTimeout(IN.t);
+  const t = {}; IN.v2.forEach(k => { t[k] = (t[k] || 0) + 1; }); IN.tally = t;
+  const max = Math.max(...Object.values(t)), top = Object.keys(t).filter(k => t[k] === max).map(Number);
+  if (top.length > 1) { IN.tie = top; IN.phase = 'tb'; SFX.buzz(); Big.banner('{dice} TIE!', `${IN.players[IN.guesser].name} breaks the tie`, 'stake', 1800); inRender(); netSync(true); return; }
+  inAccuse(top[0]);
+}
+function inAccuse(k) { IN.accused = k; IN.tie = []; inEnd(IN.players[k].role === 'insider' ? 'commons' : 'insider'); }
+function inEnd(win) {
+  inStop(); IN.win = win; IN.phase = 'over';
+  IN.players.forEach(p => { p.won = win === 'commons' ? p.role !== 'insider' : win === 'insider' ? p.role === 'insider' : false; if (p.won) IN.score[p.name] = (IN.score[p.name] || 0) + 1; });
+  const ins = IN.players.find(p => p.role === 'insider');
+  if (win === 'commons') { SFX.fanfare(); Big.banner('{check} CAUGHT!', `${ins.name} was the Insider. Master and Commons win!`, 'hs', 2800); Big.fireworks(2600); }
+  else if (win === 'insider') { SFX.jackpot(); Big.banner('{eye} INSIDER WINS', `It was ${ins.name} all along!`, 'gold', 2800); Big.coins(2200); }
+  inRender(); netSync(true);
+}
+// phones
+function inRecv(conn, d) {
+  const who = NET.list.find(x => x.conn === conn); if (!who || !NET.started) return;
+  const i = IN.players.findIndex(x => x.name === who.name); if (i < 0 || d.t !== 'act') return;
+  const ph = IN.phase;
+  if (d.a === 'ready' && ph === 'look') { IN.ready.add(i); SFX.pop(); inRender(); netSync(true);
+    if (IN.players.every((p, k) => IN.ready.has(k) || !inOn(k))) { clearTimeout(IN.t); IN.t = setTimeout(inQA, 900); } }
+  else if (i === IN.master && d.a === 'ans' && ['yes', 'no', 'idk'].includes(d.v)) inAnswer(d.v);
+  else if (i === IN.master && d.a === 'got') inGot(+d.k);
+  else if (i === IN.master && d.a === 'vnow' && ph === 'discuss') inVote1();
+  else if (d.a === 'v1' && ph === 'vote1' && i !== IN.guesser) { IN.v1.set(i, !!d.v); SFX.pop(); inRender(); netSync(true);
+    if (inV1Voters().every(v => IN.v1.has(v))) { clearTimeout(IN.t); IN.t = setTimeout(inCount1, 700); } }
+  else if (d.a === 'v2' && ph === 'vote2' && inCanAccuse(i, +d.k)) { IN.v2.set(i, +d.k); SFX.pop(); inRender(); netSync(true);
+    if (inV2Voters().every(v => IN.v2.has(v))) { clearTimeout(IN.t); IN.t = setTimeout(inCount2, 700); } }
+  else if (d.a === 'tb' && ph === 'tb' && i === IN.guesser && IN.tie.includes(+d.k)) inAccuse(+d.k);
+}
+// host screen
+function inRender() {
+  if (IN.phase === 'lobby' || !IN.players.length) return;
+  const ph = IN.phase, over = ph === 'over', g = IN.players[IN.guesser], ins = IN.players.find(p => p.role === 'insider');
+  setIc($('inInfo'), over ? 'Game over' : `Master: ${inMName()}`);
+  const head = {
+    look: ['Check your role', `${IN.ready.size} of ${IN.players.length} ready.`],
+    qa: [IN.picking ? 'Who found the word?' : 'Ask the Master', IN.picking ? 'Click the player who said the word.' : `Yes or no questions only. ${inMName()} answers yes, no or I don't know.`],
+    timeup: ["Time's up", 'Nobody found the word.'],
+    discuss: [`${g ? g.name : ''} found it`, 'Who steered everyone there? Talk it over before the time runs out.'],
+    vote1: [`Is ${g ? g.name : ''} the Insider?`, `${IN.v1.size} of ${inV1Voters().length} voted. Everyone except ${g ? g.name : ''} votes.`],
+    vote2: ['Point at the Insider', `${IN.v2.size} of ${inV2Voters().length} voted. The Master can't be picked.`],
+    tb: ['Tie!', `${g ? g.name : ''} picks one: ${IN.tie.map(k => IN.players[k].name).join(' or ')}.`],
+    over: [IN.win === 'commons' ? 'Master and Commons win' : IN.win === 'insider' ? 'The Insider wins' : 'Everyone loses', IN.win === 'none' ? 'The word was never found.' : `${ins.name} was the Insider.`],
+  }[ph] || ['', ''];
+  $('inPhase').textContent = head[0]; $('inSub').textContent = head[1];
+  const timed = ph === 'qa' || ph === 'discuss'; $('inClock').hidden = !timed; if (timed) $('inClock').textContent = inMMSS(IN.end - Date.now());
+  // answers so far
+  const A = $('inAns'); A.hidden = !(ph === 'qa' || ph === 'discuss') || !IN.ans.length; A.innerHTML = '';
+  if (!A.hidden) { const c = { yes: 0, no: 0, idk: 0 }; IN.ans.forEach(v => c[v]++); const s = document.createElement('span'); s.className = 'inct'; s.textContent = `${IN.ans.length} questions: ${c.yes} yes, ${c.no} no, ${c.idk} don't know`; A.append(s);
+    IN.ans.slice(-14).forEach(v => { const b = document.createElement('i'); b.className = 'ina ' + v; b.textContent = v === 'yes' ? 'Yes' : v === 'no' ? 'No' : '?'; A.append(b); }); }
+  // seats
+  const S = $('inSeats'); S.innerHTML = ''; const clickable = (ph === 'qa' && IN.picking) || ph === 'tb';
+  IN.players.forEach((p, i) => {
+    const o = { cls: '' };
+    if (p.role === 'master' || over) { o.tag = IN_ROLE[p.role]; o.tagc = IN_TAG[p.role]; }
+    if (over && p.won) { o.cls += ' won'; o.tag += ' +1'; }
+    if (!over) {
+      if (ph === 'look') o.tag = (o.tag ? o.tag + ', ' : '') + (IN.ready.has(i) ? 'ready' : 'reading…');
+      if (i === IN.guesser) { o.cls += ' cand'; o.tag = (o.tag ? o.tag + ', ' : '') + '{star} found it'; }
+      if (ph === 'vote1' && i !== IN.guesser) o.tag = IN.v1.has(i) ? '{check} voted' : inOn(i) ? 'thinking…' : 'offline';
+      if (ph === 'vote2') o.tag = (p.role === 'master' ? 'Master, ' : '') + (IN.v2.has(i) ? 'voted' : 'thinking…');
+      if (ph === 'tb' && IN.tie.includes(i)) o.cls += ' spk';
+    }
+    if (i === IN.accused) o.cls += ' accused';
+    if ((ph === 'tb' || (over && IN.v2.size)) && IN.tally[i]) o.votes = IN.tally[i];
+    if (!inOn(i)) o.cls += ' off';
+    const ok = clickable && (ph === 'tb' ? IN.tie.includes(i) : i !== IN.master); o.btn = clickable;
+    const el = ucSeat(p, i, o); if (clickable) { el.disabled = !ok; if (ok) el.onclick = () => (ph === 'tb' ? inAccuse(i) : inGot(i)); }
+    S.append(el);
+  });
+  // buttons
+  const P2 = $('inPanel'); P2.innerHTML = '';
+  const btn = (t, cls, fn, sub, dis) => { const b = document.createElement('button'); b.className = cls || ''; setIc(b, t); if (sub) { const s2 = document.createElement('small'); s2.textContent = sub; b.append(s2); } b.disabled = !!dis; b.onclick = fn; P2.append(b); return b; };
+  if (ph === 'look') btn('Start the questions {next}', 'primary', inQA, '(→)');
+  else if (ph === 'qa') {
+    if (IN.picking) btn('Cancel', '', () => { IN.picking = false; inRender(); });
+    else { if (IN.master < 0) { btn('{check}Yes', 'ok', () => inAnswer('yes'), '(Y)'); btn('{close}No', 'no', () => inAnswer('no'), '(N)'); btn("I don't know", '', () => inAnswer('idk'), '(I)'); }
+      btn('{star}Someone got it!', 'primary', () => { IN.picking = true; inRender(); }, '(G)'); }
+  }
+  else if (ph === 'discuss') btn('{search}Vote now', 'primary', inVote1, '(→)');
+  else if (ph === 'vote1') btn('Count votes now', '', inCount1, IN.v1.size ? '' : 'waiting for votes', !IN.v1.size);
+  else if (ph === 'vote2') btn('Count votes now', '', inCount2, IN.v2.size ? '' : 'waiting for votes', !IN.v2.size);
+  else if (over) { btn('{shuffle}New game', 'primary', inStart, 'new word, same players'); btn('{team}Back to lobby', '', inLobby); btn('Exit', '', inExit); }
+  if (ph === 'vote1' && IN.v1.size) { const y = [...IN.v1.values()].filter(Boolean).length; const h = document.createElement('p'); h.className = 'gshint'; h.textContent = `So far: ${y} yes, ${IN.v1.size - y} no`; P2.append(h); }
+  // the word: always for a host Master, otherwise behind a peek button
+  const show = IN.master < 0 || IN.peek || over || ph === 'discuss' || ph.startsWith('vote') || ph === 'tb';
+  setIc($('inPeek'), IN.peek ? '{eyeoff}Hide word' : '{eye}Show word'); $('inPeek').hidden = show && !IN.peek;
+  const B = $('inWordBox'); B.hidden = !show; B.innerHTML = `<span><span class="tag mw">The word</span><b>${escT(IN.word)}</b></span>`;
+  const Sc = $('inScores'); Sc.innerHTML = '';
+  IN.players.map((p, i) => ({ p, i })).sort((a, b) => (IN.score[b.p.name] || 0) - (IN.score[a.p.name] || 0)).forEach(({ p, i }) => { const c = document.createElement('div'); c.className = 'chip';
+    const k = document.createElement('span'); k.className = 'k'; kFill(k, p, i); const n = document.createElement('span'); n.textContent = p.name; const s = document.createElement('span'); s.className = 's'; s.textContent = IN.score[p.name] || 0; c.append(k, n, s); Sc.append(c); });
+}
+function inSync() {
+  const live = NET.list.filter(p => p.online && p.conn); if (!live.length) return;
+  if (!NET.started) { const players = NET.list.map(p => ({ name: p.name, av: p.av, score: IN.score[p.name] || 0, on: p.online })); live.forEach(c => send(c.conn, { t: 'state', mode: 'in', phase: 'lobby', players })); return; }
+  const ph = IN.phase, over = ph === 'over', wordOut = ['discuss', 'vote1', 'vote2', 'tb', 'timeup', 'over'].includes(ph);
+  const players = IN.players.map((p, i) => ({ name: p.name, av: p.av, score: IN.score[p.name] || 0, on: inOn(i) }));
+  const seats = IN.players.map((p, i) => ({ name: p.name, av: p.av, on: inOn(i), role: p.role === 'master' || over ? p.role : null, ready: IN.ready.has(i), won: over && p.won,
+    guesser: i === IN.guesser, accused: i === IN.accused, voted: ph === 'vote1' ? IN.v1.has(i) : ph === 'vote2' ? IN.v2.has(i) : false, votes: (ph === 'tb' || over) && IN.v2.size ? IN.tally[i] || 0 : 0, tie: ph === 'tb' && IN.tie.includes(i) }));
+  const c = { yes: 0, no: 0, idk: 0 }; IN.ans.forEach(v => c[v]++);
+  const base = { t: 'state', mode: 'in', phase: 'play', iphase: ph, players, seats, master: IN.master, mname: inMName(), left: ph === 'qa' || ph === 'discuss' ? IN.end - Date.now() : 0,
+    ans: IN.ans.slice(-14), counts: c, nq: IN.ans.length, guesser: IN.guesser, tie: IN.tie, win: over ? IN.win : null, word: wordOut ? IN.word : null, v1: ph === 'vote1' || over ? IN.tally : null };
+  live.forEach(cn => { const i = IN.players.findIndex(p => p.name === cn.name), me = IN.players[i];
+    send(cn.conn, Object.assign({}, base, { me: me ? { i, role: me.role, word: me.role !== 'common' ? IN.word : '', ready: IN.ready.has(i), v1: IN.v1.has(i) ? IN.v1.get(i) : null, v2: IN.v2.has(i) ? IN.players[IN.v2.get(i)].name : null } : null })); });
+}
+// player phone
+function jIN(st) {
+  J.inEnd = Date.now() + (st.left || 0); if (st.iphase !== 'qa') J.inPick = false;
+  const ph = st.iphase, me = st.me, over = ph === 'over', A = $('jact'); A.innerHTML = ''; $('jform').hidden = true;
+  setIc($('jinfo'), over ? 'Game over' : `Master: ${st.mname}`);
+  const M = $('jucMsg'); const say = (t, hot) => { setIc(M, t); M.className = 'jmsg' + (hot ? ' hot' : ''); };
+  const btn = (label, cls, a, extra, keep) => { const b = document.createElement('button'); b.className = cls || ''; setIc(b, label); b.onclick = () => { if (!keep) b.disabled = true; jAct(a, extra); }; A.append(b); return b; };
+  // role card
+  const C = $('jucCard'); C.className = 'uccard'; const lbl = $('jucLbl'), W = $('jucWord'), sub = $('jucSub');
+  if (!me) { lbl.textContent = 'Game in progress'; W.textContent = 'Watching'; sub.textContent = "You'll get a role in the next game."; }
+  else if (me.role === 'master') { C.classList.add('mw'); lbl.textContent = 'You are the Master. The word:'; W.textContent = me.word; sub.textContent = "Answer only yes, no or I don't know."; }
+  else if (me.role === 'insider') { C.classList.add('ins'); lbl.textContent = 'You are the Insider. The word:'; W.textContent = me.word; sub.textContent = J.ucHide ? 'Tap to show' : 'Steer everyone to it without getting caught. Tap to hide.'; if (J.ucHide && !over) C.classList.add('hid'); }
+  else { lbl.textContent = 'Your role'; W.textContent = 'Common'; sub.textContent = st.word ? `The word was “${st.word}”.` : "You don't know the word. Ask yes or no questions!"; }
+  if (over) { if (me) lbl.textContent = `You were ${me.role === 'insider' ? 'the Insider' : me.role === 'master' ? 'the Master' : 'a Common'}`; W.textContent = st.word; sub.textContent = st.win === 'none' ? 'Nobody found the word.' : ''; }
+  // timer + answers
+  $('jinBar').hidden = !(ph === 'qa' || ph === 'discuss'); $('jinClock').textContent = inMMSS(J.inEnd - Date.now());
+  const AN = $('jinAns'); AN.innerHTML = ''; (st.ans || []).forEach(v => { const b = document.createElement('i'); b.className = 'ina ' + v; b.textContent = v === 'yes' ? 'Yes' : v === 'no' ? 'No' : '?'; AN.append(b); });
+  if (st.nq) { const s = document.createElement('span'); s.className = 'inct'; s.textContent = `${st.nq} asked`; AN.prepend(s); }
+  // table
+  const S = $('jucSeats'); S.innerHTML = ''; const mi = me ? me.i : -1;
+  const pick = ph === 'qa' && J.inPick && me && me.role === 'master', v2 = ph === 'vote2' && me, tb = ph === 'tb' && me && mi === st.guesser;
+  st.seats.forEach((s, k) => {
+    const o = { cls: '', you: k === mi };
+    if (s.role) { o.tag = IN_ROLE[s.role] + (s.won ? ' +1' : ''); o.tagc = IN_TAG[s.role]; }
+    if (s.won) o.cls += ' won'; if (s.accused) o.cls += ' accused';
+    if (!over) { if (ph === 'look') o.tag = (o.tag ? o.tag + ', ' : '') + (s.ready ? 'ready' : 'reading…');
+      if (s.guesser) { o.cls += ' cand'; o.tag = (o.tag ? o.tag + ', ' : '') + '{star} found it'; }
+      if ((ph === 'vote1' && !s.guesser) || ph === 'vote2') o.tag = s.voted ? '{check} voted' : 'thinking…';
+      if (s.tie) o.cls += ' spk'; }
+    if (s.votes) o.votes = s.votes; if (s.on === false) o.cls += ' off';
+    const can = pick ? k !== st.master : v2 ? k !== mi && k !== st.master : tb ? s.tie : false;
+    if (pick || v2 || tb) { o.btn = true; if (v2 && me.v2 === s.name) o.cls += ' picked'; }
+    const el = ucSeat(s, k, o);
+    if (o.btn) { el.disabled = !can; if (can) el.onclick = () => { if (pick) { J.inPick = false; jAct('got', { k }); } else jAct(v2 ? 'v2' : 'tb', { k }); }; }
+    S.append(el);
+  });
+  // what to do now
+  const gname = st.guesser >= 0 ? st.seats[st.guesser].name : '';
+  if (!me) say('Watching this game. You join the next one.');
+  else if (ph === 'look') { if (me.ready) say('Got it. Waiting for the others…'); else { say(me.role === 'insider' ? 'Remember the word, and act like you don\'t know it!' : me.role === 'master' ? 'You know the word. Keep a straight face!' : 'Find the word, then find the Insider.', true); btn('{check}Got it', 'primary', 'ready'); } }
+  else if (ph === 'qa') {
+    if (me.role === 'master') {
+      if (J.inPick) { say('Tap the player who said the word.', true); const b = document.createElement('button'); b.textContent = 'Cancel'; b.onclick = () => { J.inPick = false; jIN(J.st); }; A.append(b); }
+      else { say('Answer each question:', true); btn('{check}Yes', 'ok', 'ans', { v: 'yes' }, true); btn('{close}No', 'no', 'ans', { v: 'no' }, true); btn("Don't know", '', 'ans', { v: 'idk' }, true);
+        const g2 = document.createElement('button'); g2.className = 'primary'; setIc(g2, '{star}Someone got it!'); g2.onclick = () => { J.inPick = true; jIN(J.st); }; A.append(g2); }
+    } else say(`Ask ${st.master === mi ? 'the Master' : st.mname} yes or no questions out loud!`, me.role !== 'insider');
+  }
+  else if (ph === 'timeup') say("Time's up! Nobody found the word.", true);
+  else if (ph === 'discuss') { say(`${gname} found “${st.word}”. Who is the Insider? Discuss!`, true); if (me.role === 'master') btn('{search}Vote now', 'primary', 'vnow'); }
+  else if (ph === 'vote1') {
+    if (mi === st.guesser) say('Everyone is deciding if you are the Insider…', true);
+    else if (me.v1 !== null) say(`You voted ${me.v1 ? 'yes' : 'no'}. Waiting for the others…`);
+    else { say(`Is ${gname} the Insider?`, true); btn('{check}Yes, it\'s them', 'no', 'v1', { v: 1 }); btn('{close}No', '', 'v1', { v: 0 }); }
+  }
+  else if (ph === 'vote2') say(me.v2 ? `You picked ${me.v2}. Tap someone else to change it.` : `${gname} isn't it. Tap who you think the Insider is.`, !me.v2);
+  else if (ph === 'tb') say(mi === st.guesser ? 'Tie! You decide: tap one of them.' : `Tie! ${gname} decides…`, true);
+  else if (over) { const ins = st.seats.find(s => s.role === 'insider'); say(st.win === 'commons' ? `{check} Caught! ${ins ? ins.name : ''} was the Insider.` : st.win === 'insider' ? `{eye} The Insider ${ins ? ins.name : ''} wins!` : "{close} Time ran out. Everyone loses.", true); }
+}
+setInterval(() => { if ($('jv').hidden || !J.st || J.st.mode !== 'in' || !['qa', 'discuss'].includes(J.st.iphase)) return;
+  const left = J.inEnd - Date.now(); $('jinClock').textContent = inMMSS(left); $('jinClock').classList.toggle('low', left < 30000);
+  const s = Math.ceil(left / 1000); if (s <= 10 && s > 0 && s !== J.inTick) { J.inTick = s; SFX.tick(); } }, 250);
+// home card + host wiring
+$('modeIN').onclick = inOpen; $('inExit').onclick = inExit; $('inStart').onclick = inStart;
+$('inPeek').onclick = () => { IN.peek = !IN.peek; inRender(); };
+$('inMaster').onchange = inMix;
+$('inCopy').onclick = async () => { try { await navigator.clipboard.writeText(joinLink()); $('inStat').textContent = 'Link copied. Send it to your friends.'; } catch (e) { $('inStat').textContent = 'Copy is blocked here. The code is ' + NET.code + '.'; } };
+$('inMute').onclick = () => { SFX.toggle(); setIc($('inMute'), SFX.muted ? '{mute}' : '{sound}'); };
+$('inAdd').onsubmit = e => { e.preventDefault(); const w = $('inA').value.trim(); if (!w) { $('inAddMsg').textContent = 'Type a word first.'; return; }
+  if (inPool().some(x => normAns(x) === normAns(w))) { $('inAddMsg').textContent = `“${w}” is already in the list.`; return; }
+  const c = inCustom(); c.push(w.slice(0, 40)); try { localStorage.setItem('ga-in-words', JSON.stringify(c)); } catch (e2) {}
+  $('inA').value = ''; inWordsUI(); $('inWord').value = String(inPool().length - 1); $('inAddMsg').textContent = `Added “${w}”. The next game uses it.`; $('inA').focus(); };
+document.addEventListener('keydown', e => {
+  if ($('in').hidden || $('inPlay').hidden || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase(), ph = IN.phase;
+  if (e.key === 'ArrowRight') { if (ph === 'look') inQA(); else if (ph === 'discuss') inVote1(); }
+  else if (ph === 'qa' && !IN.picking && IN.master < 0 && k === 'y') inAnswer('yes');
+  else if (ph === 'qa' && !IN.picking && IN.master < 0 && k === 'n') inAnswer('no');
+  else if (ph === 'qa' && !IN.picking && IN.master < 0 && k === 'i') inAnswer('idk');
+  else if (ph === 'qa' && k === 'g') { IN.picking = !IN.picking; inRender(); }
+});
+
+
+// ---- review fixes: exit guard, mute state, remembered lobby settings ----
+function guardExit(id, doExit) { const b = $(id); let armed = 0;
+  const reset = () => { clearTimeout(armed); armed = 0; b.classList.remove('danger'); b.textContent = 'Exit'; };
+  b.onclick = () => { const n = NET.list.filter(p => p.online).length;
+    if (!n || armed) { reset(); doExit(); return; }
+    b.classList.add('danger'); b.textContent = `Close room for ${n} player${n > 1 ? 's' : ''}`; armed = setTimeout(reset, 4000); }; }
+guardExit('gsExit', gsExit); guardExit('ucExit', ucExit); guardExit('inExit', inExit);
+addEventListener('beforeunload', e => { if (NET.peer && NET.list.some(p => p.online)) { e.preventDefault(); e.returnValue = ''; } });
+['gsMute', 'ucMute', 'inMute', 'jmute'].forEach(id => { const b = $(id), f = b.onclick, mark = () => { b.setAttribute('aria-label', 'Mute sound'); b.setAttribute('aria-pressed', String(SFX.muted)); };
+  b.onclick = () => { f(); mark(); }; mark(); });
+(() => { const ids = ['ucU', 'ucW', 'inMaster', 'inTime']; let saved = {}; try { saved = JSON.parse(localStorage.getItem('ga-modeset') || '{}'); } catch (e) {}
+  ids.forEach(id => { const el = $(id); if (saved[id] && [...el.options].some(o => o.value === saved[id])) el.value = saved[id];
+    el.addEventListener('change', () => { saved[id] = el.value; try { localStorage.setItem('ga-modeset', JSON.stringify(saved)); } catch (e) {} }); }); })();
+
 game = newGame();
 // home: the Hidden picture card shows your newest game behind a few closed tiles
 async function renderHome() {
@@ -2637,6 +3404,7 @@ async function renderHome() {
   C.append(G);
   $('mcount').textContent = games.length ? `${games.length} game${games.length > 1 ? 's' : ''} saved` : 'No games yet: make your first one';
   paintLogo(cols);
+  const un = ucPool().length; $('mcount3').textContent = `${un} word pairs ready`; $('mcount4').textContent = `${inPool().length} words ready`;
 }
 $('modeHidden').onclick = async () => { MODE = 'hidden'; await renderGallery(); show('gal'); };
 $('toHome').onclick = async () => {
