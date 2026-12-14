@@ -652,7 +652,9 @@ button.seat.picked{border-color:#e63e6d;background:#3a1830;box-shadow:0 0 0 4px 
 .ucw .icon{min-height:26px;width:26px;border-radius:8px;background:transparent}.ucw .icon:hover{background:#e63e6d}
 @media(prefers-reduced-motion:reduce){.ucwords>summary,.wtog .ic{transition:none}}
 
+#pexit.danger{background:#a3263f;color:#fff;box-shadow:0 0 0 3px rgba(230,62,109,.35)}
 .jtop button.danger{background:#a3263f;color:#fff;box-shadow:0 0 0 3px rgba(230,62,109,.35)}
+
 </style>
 </head>
 <body>
@@ -1319,7 +1321,7 @@ async function saveGame() {
   game.name = $('gname').value.trim() || 'Untitled game'; game.grid = gridVal();
   try {
     await putGame({ mode: game.mode === 'gs' ? 'gs' : undefined, id: game.id, name: game.name, grid: game.grid, colors: game.colors, theme: game.theme, updated: Date.now(), rounds: rounds.map(r => ({ blob: r.blob, answer: r.answer, small: r.small, bonus: !!r.bonus })), style: game.style || 'tiles', cover: game.cover || null });
-    game.saved = true; dirty = false; setStatus(`Saved “${game.name}” to your gallery.`); return true;
+    game.saved = true; dirty = false; delete $('status').dataset.warned; setStatus(`Saved “${game.name}” to your gallery.`); return true;
   } catch (e) { setStatus('Could not save here. Your browser may be blocking storage for this page.'); return false; }
 }
 
@@ -2217,7 +2219,7 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'l' || e.key === 'L') && $('play').classList.contains('on') && !/INPUT|SELECT/.test(e.target.tagName) && P.players.length) { openLog(); return; }
   if (!$('play').classList.contains('on')) return;
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-  if (e.key === 'Escape') exitPlay();
+  if (e.key === 'Escape') $('pexit').click(); // same two-step guard as the Exit button when friends are in the room
   else if (e.key === 'm' || e.key === 'M') { SFX.toggle(); syncMute(); }
   else if (busy()) return;
   else if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
@@ -2267,13 +2269,18 @@ $('pasteBtn').onclick = async () => {
 };
 $('playBtn').onclick = () => game.mode === 'gs' ? openGS({ id: game.id, name: $('gname').value.trim() || 'Untitled game', rounds: rounds.map(r => ({ blob: r.blob, answer: r.answer, bonus: !!r.bonus })) }) : startPlay(rounds.map(r => ({ url: r.url, blob: r.blob, answer: r.answer, bonus: !!r.bonus })), gridVal(), game.colors, game.id, game.style);
 $('dlBtn').onclick = async () => { $('dlBtn').disabled = true; await download($('gname').value, rounds, gridVal(), game.colors, setStatus); $('dlBtn').disabled = false; };
-$('tabNew').onclick = () => openEditor(null);
-$('tabGal').onclick = async () => {
-  if (dirty && rounds.length && !$('editor').hidden) {
-    if (!$('status').dataset.warned) { $('status').dataset.warned = 1; setStatus('You have unsaved changes. Press “Save to gallery”, or click “My games” again to leave without saving.'); return; }
-  }
-  delete $('status').dataset.warned; await renderGallery(); show('gal');
-};
+// leaving the editor with unsaved changes: the first click warns, a second click on the same button leaves.
+// Any change or save in between cancels the warning, so the next attempt warns again.
+function okToLeave(where) {
+  const st = $('status');
+  if (!(dirty && rounds.length && !$('editor').hidden) || st.dataset.warned === where) { delete st.dataset.warned; return true; }
+  st.dataset.warned = where; setStatus(`You have unsaved changes. Press “Save”, or click “${where}” again to leave without saving.`); return false;
+}
+const disarmLeave = () => { delete $('status').dataset.warned; };
+['input', 'change', 'click', 'drop'].forEach(t => $('editor').addEventListener(t, disarmLeave, true));
+document.addEventListener('paste', disarmLeave, true);
+$('tabNew').onclick = () => { if (okToLeave('+ New game')) openEditor(null); };
+$('tabGal').onclick = async () => { if (!okToLeave('My games')) return; await renderGallery(); show('gal'); };
 $('pimg').addEventListener('load', fitPic);
 // ==================== ONLINE ROOM ====================
 // The host's browser is the game server. Friends connect straight to it (WebRTC through PeerJS's free broker),
@@ -3379,7 +3386,7 @@ function guardExit(id, doExit) { const b = $(id); let armed = 0;
   b.onclick = () => { const n = NET.list.filter(p => p.online).length;
     if (!n || armed) { reset(); doExit(); return; }
     b.classList.add('danger'); b.textContent = `Close room for ${n} player${n > 1 ? 's' : ''}`; armed = setTimeout(reset, 4000); }; }
-guardExit('gsExit', gsExit); guardExit('ucExit', ucExit); guardExit('inExit', inExit);
+guardExit('gsExit', gsExit); guardExit('ucExit', ucExit); guardExit('inExit', inExit); guardExit('pexit', exitPlay);
 addEventListener('beforeunload', e => { if (NET.peer && NET.list.some(p => p.online)) { e.preventDefault(); e.returnValue = ''; } });
 ['gsMute', 'ucMute', 'inMute', 'jmute'].forEach(id => { const b = $(id), f = b.onclick, mark = () => { b.setAttribute('aria-label', 'Mute sound'); b.setAttribute('aria-pressed', String(SFX.muted)); };
   b.onclick = () => { f(); mark(); }; mark(); });
@@ -3408,8 +3415,7 @@ async function renderHome() {
 }
 $('modeHidden').onclick = async () => { MODE = 'hidden'; await renderGallery(); show('gal'); };
 $('toHome').onclick = async () => {
-  if (dirty && rounds.length && !$('editor').hidden && !$('status').dataset.warned) { $('status').dataset.warned = 1; setStatus('You have unsaved changes. Press “Save”, or click “All modes” again to leave without saving.'); return; }
-  delete $('status').dataset.warned; await renderHome(); show('home');
+  if (!okToLeave('All modes')) return; await renderHome(); show('home');
 };
 $('homeJoin').onclick = () => openJoin('');
 renderHome().then(() => show('home'));
